@@ -432,7 +432,7 @@
     // Grieta con glitch entre las dos épocas
     const grieta = document.createElement('div');
     grieta.className = 'grieta';
-    grieta.textContent = grieta.dataset.texto = 'DOOMSDAY';
+    grieta.textContent = grieta.dataset.texto = 'UCS RESET';
     new IntersectionObserver(([entrada]) => {
         diario.classList.toggle('glitch', entrada.isIntersecting);
     }, { root: contenidoDiario, rootMargin: '-25% 0px' }).observe(grieta);
