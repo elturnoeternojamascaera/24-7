@@ -193,7 +193,7 @@
         <section class="caidos-section" id="caidos">
             <button class="vista" type="button" aria-label="Ver en lista" title="Ver en lista"><svg class="icono-lineas" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h18v3H3zM3 10.500h18v3H3zM3 17h18v3H3z"/></svg><svg class="icono-cuadros" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h8v8H3zM13 3h8v8h-8zM3 13h8v8H3zM13 13h8v8h-8z"/></svg></button>
             <details>
-            <summary><h2>Los Caídos</h2></summary>
+            <summary><h2>SNAPEADOS</h2></summary>
             <div id="caidos-lista"></div>
             </details>
         </section>
@@ -291,7 +291,7 @@
                         : [{ clipPath: 'polygon(0% 0%, 300% 0%, 300% 300%, 0% 300%, 0% 0%)' },
                            { clipPath: 'polygon(200% 0%, 300% 0%, 300% 300%, 0% 300%, 0% 200%)' }],
                 // 1,5 s en vida antes del chasquido
-                { duration: 1600, delay: 1500 + i * 250, fill: 'both' }
+                { duration: 1500, delay: 200 + i * 250, fill: 'both' }
             );
             return { capa, animacion };
         });
