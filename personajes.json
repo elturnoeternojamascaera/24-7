@@ -45,7 +45,35 @@
     "caidos": [
         {
             "Titulo": "Yago, el Fantasías",
-            "Descripcion": "Espíritu libre atrapado en un cuerpo de empleado. Maestro del multitasking legendario y portador de ideas imposibles. Algunos dicen que ya resolvió los tickets del mes siguiente... otros aseguran que solo estaba viendo videos motivacionales. Su creatividad es tan infinita como su capacidad para despistar a los supervisores."
+            "Descripcion": "Hay gente que simplemente es inútil, eh. Tampoco tiene que ser la de 65. Bueno, es mayor, pero tampoco...."
+        },        
+        {
+            "Titulo": "Ivan, el Chamán",
+            "Descripcion": "Antiguamente llamado El Chaman, Donatello, El cerebro, El Soporte"
+        },        
+        {
+            "Titulo": "Cristian",
+            "Descripcion": "El Otorgador de Vida"
+        },        
+        {
+            "Titulo": "Kristian",
+            "Descripcion": "Letra K siempre prevalecerá"
+        },        
+        {
+            "Titulo": "Dani",
+            "Descripcion": "Para muchos, Mr.Increible"
+        },        
+        {
+            "Titulo": "Diego",
+            "Descripcion": "El alma mas inocente que ha pasado por el UCS"
+        },        
+        {
+            "Titulo": "David",
+            "Descripcion": "David 1, no relacionado con Mr.Fantastico"
+        },        
+        {
+            "Titulo": "Unai",
+            "Descripcion": "Unai"
         }
     ]
 }

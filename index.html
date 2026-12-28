@@ -6,533 +6,141 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="icon" type="image/x-icon" href="https://cdn-icons-png.flaticon.com/128/14887/14887212.png">
     <title>TURNO ETERNO</title>
-    <!-- Filtro SVG para distorsión de texto -->
-    <svg width="0" height="0" style="position:absolute">
-        <filter id="wavy-text">
-            <feTurbulence baseFrequency="0.005 0.005" numOctaves="2" seed="2" type="turbulence" result="turb" />
-            <feDisplacementMap in2="turb" in="SourceGraphic" scale="10" xChannelSelector="R" yChannelSelector="G" />
-        </filter>
-    </svg>
-    <!-- Google Fonts medievales -->
-    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700&family=UnifrakturCook:wght@700&display=swap"
-        rel="stylesheet">
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Anton&family=Barlow:wght@400;600&family=Barlow+Condensed:wght@700;800&display=swap" rel="stylesheet">
     <style>
-        /* Fondo galaxial parallax */
+        :root { --rojo: #e50914; --sangre: #6e0207; --fondo: #0c0203; --texto: #f3eded; --acero: #b9adad; }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
         body {
-            margin: 0;
+            background: radial-gradient(ellipse at top, #3d0206 0, var(--fondo) 60%) var(--fondo);
+            color: var(--texto);
+            font: 1.05rem/1.65 Barlow, Arial, sans-serif;
             min-height: 100vh;
-            overflow-x: hidden;
-            font-family: 'Cinzel', 'UnifrakturCook', serif, Arial, sans-serif;
-            color: #fff;
-            /* background: #0a0026; */
-            background: linear-gradient(180deg, #0a0026 0%, #0a0026 100%);
-            transition: all 0.8s cubic-bezier(.4, 0, .2, 1);
         }
+        h1, h2, h3, button { text-transform: uppercase; }
 
-        .parallax-bg {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100vw;
-            height: 100vh;
-            z-index: -3;
-            overflow: hidden;
-            transition: opacity 0.8s cubic-bezier(.4, 0, .2, 1);
-        }
-
-        .stars,
-        .stars2,
-        .stars3,
-        .nebulosa {
-            position: absolute;
-            width: 100vw;
-            height: 100vh;
-            background-repeat: repeat;
-            background-size: cover;
-            pointer-events: none;
-            transition: opacity 0.8s cubic-bezier(.4, 0, .2, 1);
-        }
-
-        .stars {
-            background-image: url('https://www.transparenttextures.com/patterns/stardust.png');
-            opacity: 0.7;
-            animation: moveStars 120s linear infinite;
-            z-index: -3;
-        }
-
-        .stars2 {
-            background-image: url('https://www.transparenttextures.com/patterns/tiny-grid.png');
-            opacity: 0.3;
-            animation: moveStars2 200s linear infinite;
-            z-index: -2;
-        }
-
-        .stars3 {
-            background-image: url('https://www.transparenttextures.com/patterns/diamond-upholstery.png');
-            opacity: 0.2;
-            animation: moveStars3 300s linear infinite;
-            z-index: -1;
-        }
-
-        @keyframes moveStars {
-            from {
-                background-position: 0 0;
-            }
-
-            to {
-                background-position: 1000px 1000px;
-            }
-        }
-
-        @keyframes moveStars2 {
-            from {
-                background-position: 0 0;
-            }
-
-            to {
-                background-position: -1000px 500px;
-            }
-        }
-
-        @keyframes moveStars3 {
-            from {
-                background-position: 0 0;
-            }
-
-            to {
-                background-position: 500px -1000px;
-            }
-        }
-
-        /* Nebulosa */
-        .nebulosa {
-            position: absolute;
-            top: 10vh;
-            left: 50vw;
-            width: 60vw;
-            height: 60vh;
-            background: radial-gradient(ellipse at center, rgba(120, 0, 255, 0.3) 0%, rgba(0, 0, 0, 0) 80%);
-            filter: blur(40px);
-            z-index: -1;
-            animation: nebulaMove 40s ease-in-out infinite alternate;
-        }
-
-        @keyframes nebulaMove {
-            0% {
-                transform: translate(-30vw, 0);
-            }
-
-            100% {
-                transform: translate(10vw, 10vh);
-            }
-        }
-
-        /* Título épico */
         .titulo {
-            font-size: 3.5em;
+            font: clamp(5rem, 22vw, 15rem)/1.1 Anton, Impact, sans-serif;
             text-align: center;
-            letter-spacing: 0.1em;
-            font-family: 'UnifrakturCook', 'Cinzel', serif, Arial, sans-serif;
-            color: #fff;
-            text-shadow: 0 0 30px #7f00ff, 0 0 10px #00c3ff, 2px 2px 8px #000;
-            filter: url(#wavy-text);
-            background: linear-gradient(90deg, #7f00ff 0%, #e100ff 50%, #00c3ff 100%);
+            padding: 3rem 1rem 0;
+            background: linear-gradient(180deg, #fff 15%, #ff3b44 45%, var(--rojo) 65%, var(--sangre));
             -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            color: transparent;
+            filter: drop-shadow(0 6px 0 #2a0003) drop-shadow(0 0 30px rgba(229, 9, 20, .55));
+            animation: entrada 1.4s cubic-bezier(.2, .8, .2, 1) both;
         }
+        @keyframes entrada { from { opacity: 0; transform: scale(1.35); letter-spacing: .15em; } }
 
-        /* Contenido épico */
-        .contenido {
-            max-width: 700px;
-            margin: 3em 1em 2em 1em;
-            padding: 2em 2em 2em 2em;
-            background: rgba(20, 0, 40, 0.7);
-            border-radius: 20px;
-            box-shadow: 0 0 40px 10px #7f00ff55;
-            font-size: 1.25em;
-            line-height: 1.7;
-            backdrop-filter: blur(2px);
-            transition: box-shadow 0.8s cubic-bezier(.4, 0, .2, 1);
-            margin-left: auto;
-            margin-right: auto;
-        }
-
-        .contenido h2 {
-            text-align: center;
-            font-size: 3em;
-            font-family: 'Cinzel', 'UnifrakturCook', serif, Arial, sans-serif;
-        }
-
-        .contenido strong {
-            color: #00c3ff;
-            text-shadow: 0 0 8px #fff, 0 0 4px #7f00ff;
-        }
-
-        /* Primera letra grande en nombres de guardianes */
-        .contenido h3::first-letter {
-            font-size: 2em;
-            color: #00c3ff;
-            text-shadow: 0 0 10px #7f00ff, 0 0 4px #fff;
-            font-weight: bold;
-        }
-
-        .caidos-section {
-            background: rgba(20, 20, 20, 0.95);
-            border-radius: 18px;
-            box-shadow: 0 0 40px 10px #000a, 0 0 0 4px #222 inset;
-            margin-top: 3em;
-            padding: 2em 1.5em 1.5em 1.5em;
-            position: relative;
-            transition: background 1s;
-        }
-
-        .caidos-section h2 {
-            color: #bdbdbd;
-            text-shadow: 0 0 18px #000, 0 0 4px #fff2;
-            letter-spacing: 0.15em;
-            font-family: 'Cinzel', serif;
-        }
-
-        .caidos-section h3 {
-            color: #6e6e6e;
-            text-shadow: 0 0 10px #000, 0 0 2px #fff2;
-        }
-
-        .caidos-section p {
-            color: #bdbdbd;
-            font-style: italic;
-            text-shadow: 0 0 8px #000;
-        }
-
-        .caidos-section::before {
-            content: "";
-            display: block;
-            position: absolute;
-            left: 50%;
-            top: -30px;
-            transform: translateX(-50%);
-            width: 60px;
-            height: 60px;
-            background: url('https://cdn-icons-png.flaticon.com/128/2917/2917242.png') no-repeat center/contain;
-            opacity: 0.25;
-            filter: grayscale(1);
-        }
-
-        /* Fondo fúnebre al llegar a Los Caídos */
-        body.funebre {
-            background: linear-gradient(180deg, #181818 0%, #232323 100%) !important;
-            transition: all 0.8s cubic-bezier(.4, 0, .2, 1);
-        }
-
-        .parallax-bg.funebre .stars,
-        .parallax-bg.funebre .stars2,
-        .parallax-bg.funebre .stars3,
-        .parallax-bg.funebre .nebulosa {
-            opacity: 0.08 !important;
-        }
-
-        body.funebre .contenido {
-            box-shadow: 0 0 40px 10px #000a;
-            background: rgba(24, 24, 24, 0.7);
-        }
-
-        body.funebre .contenido h3::first-letter {
-            color: #191919;
-            text-shadow: 0 0 10px #ffffff, 0 0 4px #fff;
-        }
-
-        /* Botón para abrir listado de días */
-        .dias-toggle {
-            text-align: center;
-            margin-top: 0.6rem;
-        }
-
-        .dias-toggle button {
-            background: linear-gradient(90deg, #7f00ff, #00c3ff);
-            border: none;
-            color: white;
-            padding: 0.45rem 0.9rem;
-            border-radius: 999px;
-            font-weight: 700;
-            cursor: pointer;
-            box-shadow: 0 6px 18px rgba(127, 0, 255, 0.18);
-            transition: transform .15s ease, box-shadow .15s ease;
-        }
-
-        .dias-toggle button:active {
-            transform: translateY(1px);
-        }
-
-        /* Panel lateral / modal para mostrar días */
-        .dias-panel {
-            position: fixed;
-            right: 1.5rem;
-            top: 4rem;
-            bottom: 2rem;
-            width: min(720px, 95vw);
-            background: rgba(10, 6, 20, 0.95);
-            backdrop-filter: blur(6px);
-            border-radius: 12px;
-            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.6);
-            padding-left: 1rem;
-            padding-right: 1rem;
-            padding-bottom: 1rem;
-            overflow: auto;
-            z-index: 9999;
-            display: none;
-        }
-
-        .dias-panel.open {
-            display: block;
-        }
-
-        .dias-panel .panel-header {
-            /* hacer la cabecera fija dentro del panel para que el botón Cerrar siempre sea accesible */
-            position: sticky;
-            top: 0;
-            z-index: 50;
-            display: flex;
-            gap: .5rem;
-            align-items: center;
-            justify-content: space-between;
-            margin-bottom: .8rem;
-            padding: .75rem 0.8rem;
-            background: linear-gradient(180deg, rgba(10,6,20,0.95), rgba(10,6,20,0.85));
-            backdrop-filter: blur(6px);
-            border-bottom: 1px solid rgba(255,255,255,0.03);
-        }
-
-        .dias-panel .panel-controls {
-            display: flex;
-            gap: .5rem;
-            align-items: center;
-        }
-
-        .dias-panel input[type="search"] {
-            min-width: 220px;
-            padding: .45rem .6rem;
-            border-radius: 8px;
-            border: 1px solid rgba(255, 255, 255, 0.06);
-            background: rgba(255, 255, 255, 0.02);
+        .dias-toggle { text-align: center; padding: 1.5rem 1rem 3rem; }
+        button {
+            font: 800 1.15rem "Barlow Condensed", Impact, sans-serif;
+            letter-spacing: .08em;
             color: #fff;
-            outline: none;
+            background: var(--rojo);
+            border: 0;
+            padding: .8rem 2rem;
+            cursor: pointer;
+            clip-path: polygon(12px 0, 100% 0, calc(100% - 12px) 100%, 0 100%);
         }
+        button:hover { background: #ff2a34; }
+        button:focus-visible { outline: 3px solid #fff; outline-offset: -6px; }
 
-        .dias-grid {
+        .contenido { max-width: 68rem; margin: auto; padding: 0 1.25rem 4rem; }
+        .contenido > section { margin-bottom: 4rem; }
+        h2 {
+            font: 800 clamp(2.2rem, 6vw, 3.5rem)/1 "Barlow Condensed", Impact, sans-serif;
+            border-bottom: 4px solid var(--rojo);
+            padding-bottom: .5rem;
+            margin-bottom: 1.5rem;
+        }
+        p { max-width: 70ch; margin-bottom: 1rem; }
+        strong { color: #ff4a52; }
+
+        #guardianes-lista, #caidos-lista {
             display: grid;
-            /* una sola columna para que las frases no queden en columnas */
-            grid-template-columns: 1fr;
-            gap: .8rem;
+            grid-template-columns: repeat(auto-fill, minmax(min(100%, 16rem), 1fr));
+            gap: 1.25rem;
         }
-
-        .dia-card {
-            background: linear-gradient(180deg, rgba(255, 255, 255, 0.02), rgba(255, 255, 255, 0.01));
-            border-radius: 10px;
-            padding: .8rem;
-            color: #e6e6e6;
-            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.6);
-            font-size: .95rem;
-            display: flex;
-            flex-direction: column;
-            gap: .5rem;
-            max-height: 240px;
-            overflow: hidden;
-            position: relative;
+        #guardianes-lista section, #caidos-lista section {
+            background: linear-gradient(165deg, #3a0509, #170304 60%);
+            border-top: 5px solid var(--rojo);
+            padding: 1.25rem;
+            transition: transform .2s, box-shadow .2s;
         }
+        #guardianes-lista section:hover { transform: translateY(-5px); box-shadow: 0 10px 30px rgba(229, 9, 20, .4); }
+        h3 { font: 800 1.7rem/1.1 "Barlow Condensed", Impact, sans-serif; margin-bottom: .6rem; }
 
-        .dia-card .day-num {
-            font-weight: 800;
-            color: #00c3ff;
-            letter-spacing: .06em;
-            font-size: .95rem;
+        /* Los Caídos: en gris, en memoria */
+        .caidos-section h2 { border-color: #6b6060; color: var(--acero); }
+        #caidos-lista section { background: #151213; border-color: #6b6060; color: var(--acero); }
+
+        /* Escena postcréditos: fundido a negro */
+        .contenido > section:last-child { background: #000; text-align: center; padding: 3rem 1.5rem; border-block: 2px solid var(--sangre); }
+        .contenido > section:last-child h2 { border: 0; color: var(--rojo); }
+        .contenido > section:last-child p { margin-inline: auto; }
+
+        @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+
+        /* Título de acero que persigue al ratón */
+        body { overflow-x: hidden; }
+        .titulo { background: none; filter: none; white-space: nowrap; }
+        .letra { display: inline-block; white-space: pre; }
+        .letra span {
+            display: block;
+            background: linear-gradient(180deg, #fff 12%, #dfe5ec 35%, #8b95a3 50%, #f4f7fa 58%, #aab3bf 75%, #59616d 92%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            filter: drop-shadow(0 3px 0 #9c0b13) drop-shadow(0 3px 0 #74070d) drop-shadow(0 3px 0 #4c0308) drop-shadow(0 6px 12px rgba(0,0,0,.9));
         }
-
-        .dia-card .dia-snippet {
-            flex: 1 1 auto;
-            overflow: auto;
-            /* evitar columnas y respetar el flujo normal de texto */
-            white-space: normal;
-            line-height: 1.4;
-            color: #ddd;
-            /* asegurar que no se use multicolumn layout */
-            column-count: 1;
-
-            /* padding para separar texto del thumb */
-            padding-right: 8px;
-        }
-
-        /* WebKit (Chrome, Edge, Safari) */
-        .dia-card .dia-snippet::-webkit-scrollbar {
-            width: 10px;
-            height: 10px;
-        }
-
-        .dia-card .dia-snippet::-webkit-scrollbar-track {
-            background: rgba(255, 255, 255, 0.02);
-            border-radius: 10px;
-            box-shadow: inset 0 0 4px rgba(0, 0, 0, 0.4);
-        }
-
-        .dia-card .dia-snippet::-webkit-scrollbar-thumb {
-            background: linear-gradient(180deg, #7f00ff, #00c3ff);
-            border-radius: 10px;
-            border: 2px solid rgba(0, 0, 0, 0.25);
-            min-height: 24px;
-        }
-
-        .dia-card .dia-snippet::-webkit-scrollbar-thumb:hover {
-            filter: brightness(1.08);
-        }
-
-        /* WebKit (Chrome, Edge, Safari) */
-        .dias-panel::-webkit-scrollbar {
-            width: 10px;
-            height: 10px;
-        }
-
-        .dias-panel::-webkit-scrollbar-track {
-            background: rgba(255, 255, 255, 0.02);
-            border-radius: 10px;
-            box-shadow: inset 0 0 4px rgba(0, 0, 0, 0.4);
-        }
-
-        .dias-panel::-webkit-scrollbar-thumb {
-            background: linear-gradient(180deg, #7f00ff, #00c3ff);
-            border-radius: 10px;
-            border: 2px solid rgba(0, 0, 0, 0.25);
-            min-height: 24px;
-        }
-
-        .dias-panel::-webkit-scrollbar-thumb:hover {
-            filter: brightness(1.08);
-        }
-
-        .dia-card .more {
-            margin-top: .4rem;
-            align-self: flex-end;
-            background: transparent;
-            border: none;
-            color: #7f00ff;
-            cursor: pointer;
-            font-weight: 700;
-        }
-
-        /* estado expandido */
-        .dia-card.expanded {
-            max-height: none;
-        }
-
-        .dia-card.expanded .dia-snippet {
-            max-height: none;
-        }
-
-        /* Close button */
-        .dias-close {
-            background: transparent;
-            border: 1px solid rgba(255, 255, 255, 0.06);
-            color: #fff;
-            padding: .35rem .6rem;
-            border-radius: 8px;
-            cursor: pointer;
-        }
-
-        @media (max-width: 800px) {
-            .dias-panel {
-                left: 1rem;
-                right: 1rem;
-                top: 3.5rem;
-                bottom: 1rem;
-                width: auto;
-            }
-
-            .dias-grid {
-                display: grid;
-                /* una sola columna para que las frases no queden en columnas */
-                grid-template-columns: 1fr;
-                gap: .8rem;
-            }
-        }
-
-        @media (max-width: 600px) {
-            .titulo {
-                font-size: 1.5em;
-                margin-top: 1.2em;
-                padding: 0 0.3em;
-            }
-
-            .contenido {
-                max-width: 98vw;
-                padding: 1em 1em 1em 1em;
-                font-size: 1em;
-                border-radius: 12px;
-            }
-
-            .contenido h2 {
-                font-size: 2em;
-            }
-
-            .caidos-section {
-                padding: 1.2em 0.5em 1em 0.5em;
-                margin-top: 2em;
-                border-radius: 10px;
-            }
-
-            .caidos-section h2 {
-                font-size: 1.5em;
-            }
-
-            .caidos-section::before {
-                width: 38px;
-                height: 38px;
-                top: -18px;
-            }
-
-            .parallax-bg,
-            .stars,
-            .stars2,
-            .stars3,
-            .nebulosa {
-                width: 100vw !important;
-                height: 100vh !important;
-                min-width: 100vw !important;
-                min-height: 100vh !important;
-            }
-
-            section>h3 {
-                font-size: 1.1em;
-            }
-
-            .contenido p,
-            .caidos-section p {
-                font-size: 0.98em;
-            }
-        }
+        /* Modal del diario */
+        html:has(dialog[open]) { overflow: hidden; }
+        #diario { margin: auto; width: min(94vw, 46rem); max-height: 85vh; background: #170304; color: var(--texto); border: 0; border-top: 5px solid var(--rojo); }
+        #diario[open] { display: flex; flex-direction: column; }
+        #diario::backdrop { background: rgba(0,0,0,.85); }
+        #diario header { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: 1.25rem; border-bottom: 1px solid var(--sangre); }
+        #diario header h2 { border: 0; margin: 0; padding: 0; font-size: 1.9rem; }
+        #diario-contenido { overflow-y: auto; padding: 1.25rem; min-height: 0; }
+        #diario-contenido article { border-left: 3px solid var(--rojo); padding-left: 1rem; margin-bottom: 2rem; }
+        #diario .acciones { display: flex; gap: .5rem; }
+        /* Secciones desplegables y vista lista o grid */
+        summary { cursor: pointer; list-style: none; }
+        summary::-webkit-details-marker { display: none; }
+        summary h2 { display: flex; justify-content: space-between; align-items: center; }
+        summary h2::after { content: "▼"; font-size: .5em; }
+        details:not([open]) summary h2::after { content: "▶"; }
+        summary:focus-visible { outline: 3px solid #fff; }
+        .contenido > section { position: relative; }
+        summary h2 { padding-right: 3.75rem; }
+        .vista { position: absolute; top: .25rem; right: 0; width: 2.75rem; height: 2.75rem; padding: .6rem; clip-path: none; }
+        .vista svg { display: block; width: 100%; height: 100%; fill: currentColor; }
+        .vista .icono-cuadros, .en-lista .vista .icono-lineas { display: none; }
+        .en-lista .vista .icono-cuadros { display: block; }
+        .en-lista #guardianes-lista, .en-lista #caidos-lista { grid-template-columns: 1fr; }
+        /* El chasquido: capa "en vida" sobre cada tarjeta gris */
+        #caidos-lista section { position: relative; }
+        .vivo { position: absolute; inset: -5px 0 0; padding: 1.25rem; color: var(--texto); background: linear-gradient(165deg, #3a0509, #170304 60%); border-top: 5px solid var(--rojo); }
+        #polvo { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 5; }
     </style>
 </head>
 
 <body>
-    <!-- Fondo galaxial parallax -->
-    <div class="parallax-bg">
-        <div class="stars"></div>
-        <div class="stars2"></div>
-        <div class="stars3"></div>
-        <div class="nebulosa"></div>
-    </div>
-
     <!-- Título -->
-    <h1 class="titulo">La Leyenda de Los Eternos</h1>
+    <h1 class="titulo">EL UCS</h1>
 
     <!-- Nuevo: botón para abrir listado de días -->
     <div class="dias-toggle" aria-hidden="false">
-        <button id="open-dias" type="button" aria-expanded="false">Diario de los eternos</button>
+        <button id="open-dias" type="button" aria-expanded="false">Diario de Los Soportadores</button>
     </div>
 
     <div class="contenido">
         <section>
-            <h2>El Reino</h2>
+            <h2>UCS</h2>
             <p>
                 En los oscuros pasillos del Reino, donde el tiempo se dobla y los correos nunca descansan, existe
-                un mítico equipo, <strong>Los Eternos</strong>. Allí, los relojes no mandan, los tickets se regeneran y
+                un mítico equipo, <strong>Los Soportadores</strong>. Allí, los relojes no mandan, los tickets se
+                regeneran y
                 solo los elegidos sobreviven sin perder la cordura (del todo).
             </p>
             <p>
@@ -542,378 +150,304 @@
         </section>
 
         <section>
-            <h2>LOS GUARDIANES</h2>
-
-            <section>
-                <h3>Yago, el Fantasías</h3>
-                <p>
-                    Espíritu libre atrapado en un cuerpo de empleado. Maestro del multitasking legendario y portador de
-                    ideas imposibles. Algunos dicen que ya resolvió los tickets del mes siguiente... otros aseguran que
-                    solo estaba viendo videos motivacionales. Su creatividad es tan infinita como su capacidad para
-                    despistar a los supervisores.
-                </p>
-            </section>
-
-            <section>
-                <h3>Ellande, el Anciano</h3>
-                <p>
-                    El sabio del escuadrón. Ha vivido tantas actualizaciones que recuerda cuando los tickets eran en
-                    papel y los correos se enviaban por paloma mensajera. Conoce atajos olvidados por el tiempo y su
-                    presencia impone respeto. Habla poco, pero cuando lo hace, el pueblo escucha y los peones tiemblan.
-                </p>
-            </section>
-
-            <section>
-                <h3>Ivan, el Chamán</h3>
-                <p>
-                    El místico del grupo. Conoce los secretos más oscuros del reino y puede comunicarse con los tickets
-                    perdidos en el limbo digital. Su sabiduría es legendaria, y se dice que puede predecir los picos de
-                    carga antes de que ocurran. Siempre tiene un ritual para cada incidencia y un conjuro para cada
-                    usuario.
-                </p>
-            </section>
-
-            <section>
-                <h3>Cristian, el Otorgador de Vida</h3>
-                <p>
-                    El generoso del grupo. Siempre dispuesto a ayudar, comparte su conocimiento y recursos con todos. Se
-                    dice que puede revivir a cualquier caído con solo un par de clics. Su lema: "Un ticket resuelto es
-                    un usuario feliz". Donde hay caos, él siembra orden y esperanza.
-                </p>
-            </section>
-
-            <section>
-                <h3>Iker, el Estratega</h3>
-                <p>
-                    Maestro de la planificación y la táctica, Siempre tiene un plan para cada situación. Su mente analítica y su capacidad para anticiparse a los problemas lo convierten en un pilar del equipo. Su lema: "Un movimiento calculado vale más que mil impulsivos."
-                </p>
-            </section>
-
-            <section>
-                <h3>Jon, el Renacido</h3>
-                <p>
-                    Un espíritu resiliente que ha regresado al Reino con una energía renovada. Su mirada refleja las batallas que ha librado y su presencia inspira confianza. Es conocido por su capacidad para adaptarse a cualquier situación y por su habilidad para encontrar soluciones donde otros solo ven problemas.
-                </p>
-            </section>
-
-            <section>
-                <h3>Unai, el Tanque</h3>
-                <p>
-                    El protector del grupo. Siempre está dispuesto a recibir el impacto de los problemas y a defender a
-                    sus compañeros. Su resistencia es legendaria, y se dice que puede soportar cualquier carga sin
-                    inmutarse. Cuando todo parece perdido, Unai aguanta firme y nunca deja caer a los suyos.
-                </p>
-            </section>
-
-            <section>
-                <h3>Gorka, el Gigante</h3>
-                <p>
-                    Coloso entre los Eternos, su presencia impone respeto y confianza. Gorka es la fuerza tranquila:
-                    resuelve los desafíos más grandes con una sonrisa y siempre tiene una palabra de ánimo para el
-                    equipo. Cuando todo parece imposible, él demuestra que ningún obstáculo es demasiado grande.
-                </p>
-            </section>
-        </section>
-
-        <section>
-            <h2>El Legado</h2>
-            <p>
-                Así, día tras noche y ticket tras ticket, estos héroes mantienen viva la leyenda.
-                Porque cuando todos descansan... Los Eternos vigilan.
-            </p>
+            <button class="vista" type="button" aria-label="Ver en lista" title="Ver en lista"><svg class="icono-lineas" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h18v3H3zM3 10.500h18v3H3zM3 17h18v3H3z"/></svg><svg class="icono-cuadros" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h8v8H3zM13 3h8v8h-8zM3 13h8v8H3zM13 13h8v8h-8z"/></svg></button>
+            <details open>
+            <summary><h2>Los Soportadores</h2></summary>
+            <div id="guardianes-lista"></div>
+            </details>
         </section>
 
         <!-- Nueva sección para los caídos -->
         <section class="caidos-section" id="caidos">
-            <h2>Los Caídos</h2>
+            <button class="vista" type="button" aria-label="Ver en lista" title="Ver en lista"><svg class="icono-lineas" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h18v3H3zM3 10.500h18v3H3zM3 17h18v3H3z"/></svg><svg class="icono-cuadros" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h8v8H3zM13 3h8v8h-8zM3 13h8v8H3zM13 13h8v8h-8z"/></svg></button>
+            <details>
+            <summary><h2>Los Caídos</h2></summary>
+            <div id="caidos-lista"></div>
+            </details>
+        </section>
 
-            <section>
-                <h3>Kristian, el Nocturno</h3>
-                <p>
-                    Dueño de la noche y amo de los silencios del reino. Mientras todos duermen, él vigila con su café
-                    eterno y mirada de guerra. K enfrentaba los bugs como un monje guerrero, resolviendo incidencias
-                    imposibles en la penumbra. Nadie dominaba la oscuridad como él, y su legado aún resuena en cada
-                    guardia nocturna.
-                </p>
-            </section>
-
-            <section>
-                <h3>Dani, el Increíble</h3>
-                <p>
-                    Una fuerza imparable con el teclado. Soluciona errores antes de que se reporten, responde correos
-                    con la mente y resuelve conflictos de usuarios con un solo mensaje. Si hay una emergencia, Dani ya
-                    la resolvió. Si no la ves trabajando, es porque va más rápido que la vista. Su leyenda dice que
-                    nunca ha perdido una batalla contra el reloj.
-                </p>
-            </section>
-
-            <section>
-                <h3>Bruno, el Hermoso</h3>
-                <p>
-                    Su sola presencia iluminaba el Reino, capaz de calmar hasta los tickets más rebeldes. Maestro en el
-                    arte de la elegancia bajo presión, Bruno resolvía problemas sin despeinarse y dejaba tras de sí un
-                    aura de buen rollo y admiración. Dicen que aún se siente su encanto en cada rincón del Reino.
-                </p>
-            </section>
-
-            <section>
-                <h3>Diego, el Inocente</h3>
-                <p>
-                    El más puro del grupo. Siempre ve lo mejor en los demás y nunca duda de las intenciones de sus
-                    compañeros. Su optimismo es contagioso, y se dice que puede resolver conflictos simplemente
-                    sonriendo. Nadie que lo haya visto triste ha vivido para contarlo.
-                </p>
-            </section>
-
-            <section>                
-                <h3>David, el atento</h3>
-                <p>
-                    El guardián de los detalles. Nada escapa a su mirada aguda y su memoria prodigiosa. Puede recordar
-                    cada incidencia, cada usuario y cada solución aplicada. Su precisión es legendaria, y se dice que
-                    puede detectar un error en un mar de datos con solo una mirada. Cuando David está en el equipo,
-                    ningún detalle se pierde.
-                </p>
-            </section>
-
+        <section>
+            <h2>Escena Postcreditos</h2>
+            <p>
+                Así, día tras noche y ticket tras ticket, estos héroes mantienen viva la leyenda.
+                Porque cuando todos descansan... Los Soportadores vigilan.
+            </p>
         </section>
     </div>
-
-    <!-- Panel de días (se rellena desde JS) -->
-    <aside id="dias-panel" class="dias-panel" role="dialog" aria-modal="false" aria-labelledby="dias-title">
-        <div class="panel-header">
-            <h3 id="dias-title" style="margin:0;color:#fff">Días — Cronología</h3>
-            <div class="panel-controls">
-                <input id="dias-search" type="search" placeholder="Buscar texto o número de día..."
-                    aria-label="Buscar días">
-                <button id="close-dias" class="dias-close" type="button">Cerrar</button>
+    <dialog id="diario" aria-labelledby="diario-titulo">
+        <header>
+            <h2 id="diario-titulo">Diario de Los Soportadores</h2>
+            <div class="acciones">
+                <button id="orden-diario" type="button" aria-label="Más recientes primero. Cambiar orden" title="Más recientes primero">↓</button>
+                <button id="cerrar-diario" type="button">Cerrar</button>
             </div>
-        </div>
-        <div id="dias-grid" class="dias-grid" aria-live="polite">
-            <!-- tarjetas inyectadas -->
-        </div>
-        <div id="dias-empty" style="display:none;color:#bbb;margin-top:.6rem">No se encontraron entradas.</div>
-    </aside>
+        </header>
+        <div id="diario-contenido"></div>
+    </dialog>
 </body>
 
 <script>
-    // Transición suave al entrar/salir de la sección de Los Caídos
-    document.addEventListener('DOMContentLoaded', function () {
-        const caidos = document.getElementById('caidos');
-        const parallax = document.querySelector('.parallax-bg');
-        let funebreActive = false;
+    async function cargarPersonajes() {
+        const remoteCandidates = [
+            "https://raw.githubusercontent.com/elturnoeternojamascaera/24-7/main/personajes.json",
+            "https://raw.githubusercontent.com/elturnoeternojamascaera/24_7/main/personajes.json"
+        ];
 
-        function setFunebre(active) {
-            if (active === funebreActive) return;
-            funebreActive = active;
-            if (active) {
-                document.body.classList.add('funebre');
-                if (parallax) parallax.classList.add('funebre');
-            } else {
-                document.body.classList.remove('funebre');
-                if (parallax) parallax.classList.remove('funebre');
+        const localFallback = "./personajes.json";
+
+        async function cargar(url) {
+            const respuesta = await fetch(url);
+
+            if (!respuesta.ok) {
+                throw new Error(`Error HTTP ${respuesta.status}: ${url}`);
+            }
+
+            return respuesta.json();
+        }
+
+        let datos = null;
+
+        for (const url of remoteCandidates) {
+            try {
+                datos = await cargar(url);
+                break;
+            } catch (error) {
+                console.warn(`No se pudo cargar desde ${url}`);
             }
         }
 
-        function checkCaidosInView() {
-            const rect = caidos.getBoundingClientRect();
-            const windowHeight = window.innerHeight || document.documentElement.clientHeight;
-            // Calcula la parte visible de la sección
-            const visibleHeight = Math.min(rect.bottom, windowHeight) - Math.max(rect.top, 0);
-            const visibleRatio = visibleHeight / rect.height;
-            // Solo activa el modo fúnebre si al menos el 30% de la sección es visible
-            const inView = visibleRatio > 0.3;
-            setFunebre(inView);
+        if (!datos) {
+            try {
+                datos = await cargar(localFallback);
+            } catch (error) {
+                console.error("No se pudo cargar personajes.json:", error);
+                return;
+            }
         }
-        window.addEventListener('scroll', checkCaidosInView);
-        checkCaidosInView();
 
-        // --- PARALLAX SCROLL FONDO ---
-        const stars = document.querySelector('.stars');
-        const stars2 = document.querySelector('.stars2');
-        const stars3 = document.querySelector('.stars3');
-        const nebulosa = document.querySelector('.nebulosa');
+        renderizarPersonajes(
+            datos.personajes,
+            document.getElementById('guardianes-lista')
+        );
 
-        window.addEventListener('scroll', function () {
-            const scrollY = window.scrollY;
-            if (stars) stars.style.backgroundPosition = `0px ${scrollY * 0.3}px`;
-            if (stars2) stars2.style.backgroundPosition = `0px ${scrollY * 0.15}px`;
-            if (stars3) stars3.style.backgroundPosition = `0px ${scrollY * 0.07}px`;
-            if (nebulosa) nebulosa.style.top = `${10 + scrollY * 0.05}vh`;
+        renderizarPersonajes(
+            datos.caidos,
+            document.getElementById('caidos-lista')
+        );
+    }
+
+    function renderizarPersonajes(personajes, contenedor) {
+        if (!contenedor || !Array.isArray(personajes)) return;
+
+        contenedor.innerHTML = '';
+
+        personajes.forEach(personaje => {
+            const section = document.createElement('section');
+
+            const titulo = document.createElement('h3');
+            titulo.textContent = personaje.Titulo;
+
+            const descripcion = document.createElement('p');
+            descripcion.textContent = personaje.Descripcion;
+
+            section.appendChild(titulo);
+            section.appendChild(descripcion);
+            contenedor.appendChild(section);
+        });
+    }
+
+    // Cada letra salta hacia delante cuando el ratón se acerca
+    const titulo = document.querySelector('.titulo');
+    const texto = titulo.textContent;
+    titulo.setAttribute('aria-label', texto);
+    titulo.textContent = '';
+    const letras = [...texto].map((caracter, i) => {
+        const letra = document.createElement('span');
+        const cara = document.createElement('span');
+        letra.className = 'letra';
+        letra.setAttribute('aria-hidden', 'true');
+        cara.textContent = caracter;
+        letra.appendChild(cara);
+        titulo.appendChild(letra);
+        return letra;
+    });
+
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        // Todo el título persigue al ratón, con suavidad
+        let x = 0, y = 0, vx = 0, vy = 0, mx = 0, my = 0, activo = false;
+        function animar() {
+            vx = (vx + (mx - x) * .03) * .8;
+            vy = (vy + (my - y) * .03) * .8;
+            x += vx;
+            y += vy;
+            titulo.style.translate = `${x.toFixed(1)}px ${y.toFixed(1)}px`;
+            activo = Math.abs(mx - x) + Math.abs(my - y) + Math.abs(vx) + Math.abs(vy) > .2;
+            if (activo) requestAnimationFrame(animar);
+        }
+        function seguir(nx, ny) {
+            mx = nx;
+            my = ny;
+            if (!activo) { activo = true; requestAnimationFrame(animar); }
+        }
+        window.addEventListener('pointermove', e => {
+            seguir((e.clientX / innerWidth - .5) * innerWidth * .12,
+                   (e.clientY / innerHeight - .5) * 40);
+        });
+        document.documentElement.addEventListener('pointerleave', () => seguir(0, 0));
+    }
+
+    // Cada sección cambia entre grid y lista por separado
+    document.querySelectorAll('.vista').forEach(boton => {
+        boton.addEventListener('click', () => {
+            const enLista = boton.closest('section').classList.toggle('en-lista');
+            const accion = enLista ? 'Ver en grid' : 'Ver en lista';
+            boton.title = accion;
+            boton.setAttribute('aria-label', accion);
         });
     });
 
-    /* ======= NUEVO: carga y render de dias.json (remote con fallback) ======= */
-    (function () {
-        const remoteCandidates = [
-            "https://raw.githubusercontent.com/elturnoeternojamascaera/24-7/main/dias.json",
-            "https://raw.githubusercontent.com/elturnoeternojamascaera/24_7/main/dias.json",
-            "https://raw.githubusercontent.com/elturnoeterno/247/main/dias.json"
-        ];
-        const localFallback = "./dias.json";
+    // El chasquido: al desplegar, los caídos aparecen vivos y el color se hace polvo
+    const panelCaidos = document.querySelector('#caidos details');
+    let turno = 0;
 
-        async function fetchWithTimeout(url, timeout = 6000) {
-            const controller = new AbortController();
-            const id = setTimeout(() => controller.abort(), timeout);
-            try {
-                const res = await fetch(url, { signal: controller.signal });
-                clearTimeout(id);
-                if (!res.ok) throw new Error(`HTTP ${res.status}`);
-                return res;
-            } catch (e) {
-                clearTimeout(id);
-                throw e;
-            }
-        }
+    panelCaidos.addEventListener('toggle', () => {
+        const actual = ++turno;
+        document.querySelectorAll('.vivo, #polvo').forEach(el => el.remove());
+        if (!panelCaidos.open) return;
 
-        async function loadDias() {
-            // Intenta los candidatos remotos en orden, si fallan usa local
-            for (const u of remoteCandidates) {
-                try {
-                    const r = await fetchWithTimeout(u, 7000);
-                    const data = await r.json();
-                    return data;
-                } catch (err) {
-                    // continúa con siguiente candidato
-                }
-            }
-            // fallback local
-            try {
-                const r = await fetchWithTimeout(localFallback, 4000);
-                return await r.json();
-            } catch (err) {
-                console.error("No se pudo cargar dias.json (remote ni local).", err);
-                return [];
-            }
-        }
-
-        function createCard(entry) {
-            const card = document.createElement('article');
-            card.className = 'dia-card';
-            card.dataset.day = entry.day;
-            const head = document.createElement('div');
-            head.className = 'day-num';
-            head.textContent = `Día ${entry.day}`;
-
-            const snippet = document.createElement('div');
-            snippet.className = 'dia-snippet';
-
-            const raw = entry.content || '';
-            if (raw.includes('[INTRO]')) {
-                // Divide por cada marcador y procesa en orden:
-                // - el primer segmento es texto previo (antes del primer [INTRO])
-                // - cada segmento posterior genera una intro-line con la primera línea,
-                //   y el resto del segmento se añade como texto normal.
-                const parts = raw.split('[INTRO]');
-                const before = parts[0].trim();
-                if (before) {
-                    const beforeEl = document.createElement('div');
-                    beforeEl.textContent = before;
-                    snippet.appendChild(beforeEl);
-                    // dos saltos de línea explícitos
-                }
-
-                for (let i = 1; i < parts.length; i++) {
-                    const part = parts[i];
-                    const [introLine, ...restLines] = part.split(/\r?\n/);
-                    if (introLine && introLine.trim()) {
-                        const introEl = document.createElement('div');
-                        introEl.className = 'intro-line';
-                        introEl.textContent = introLine.trim();
-                        snippet.appendChild(introEl);
-                        // dos saltos de línea tras la intro
-                    }
-                    const restText = restLines.join('\n').trim();
-                    if (restText) {
-                        const restEl = document.createElement('div');
-                        restEl.textContent = restText;
-                        snippet.appendChild(restEl);
-                        // si hay más partes, separar con dos saltos
-                    }
-                }
-            } else {
-                snippet.textContent = raw;
-            }
-
-            const moreBtn = document.createElement('button');
-            moreBtn.className = 'more';
-            moreBtn.type = 'button';
-            moreBtn.textContent = 'Leer más';
-            moreBtn.addEventListener('click', () => {
-                card.classList.toggle('expanded');
-                moreBtn.textContent = card.classList.contains('expanded') ? 'Leer menos' : 'Leer más';
-                if (card.classList.contains('expanded')) card.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-            });
-            card.appendChild(head);
-            card.appendChild(snippet);
-            card.appendChild(moreBtn);
-            return card;
-        }
-
-        function renderGrid(list) {
-            const grid = document.getElementById('dias-grid');
-            const empty = document.getElementById('dias-empty');
-            grid.innerHTML = '';
-            if (!Array.isArray(list) || list.length === 0) {
-                empty.style.display = 'block';
-                return;
-            }
-            empty.style.display = 'none';
-            list.forEach(item => {
-                grid.appendChild(createCard(item));
-            });
-        }
-
-        function filterAndRender(allEntries, query) {
-            if (!query) {
-                renderGrid(allEntries);
-                return;
-            }
-            const q = query.trim().toLowerCase();
-            const filtered = allEntries.filter(e => {
-                return String(e.day).includes(q) || (e.content || '').toLowerCase().includes(q);
-            });
-            renderGrid(filtered);
-        }
-
-        // UI wiring
-        document.addEventListener('DOMContentLoaded', async () => {
-            const openBtn = document.getElementById('open-dias');
-            const closeBtn = document.getElementById('close-dias');
-            const panel = document.getElementById('dias-panel');
-            const search = document.getElementById('dias-search');
-
-            let allDias = [];
-
-            openBtn.addEventListener('click', () => {
-                const isOpen = panel.classList.toggle('open');
-                openBtn.setAttribute('aria-expanded', String(isOpen));
-                panel.setAttribute('aria-modal', String(isOpen));
-                if (isOpen) {
-                    // si aún no cargado, cargar
-                    if (!allDias.length) {
-                        loadDias().then(data => {
-                            allDias = Array.isArray(data) ? data : [];
-                            // aseguramos orden por día
-                            allDias.sort((a, b) => (a.day || 0) - (b.day || 0));
-                            renderGrid(allDias);
-                        }).catch(err => {
-                            console.error(err);
-                            document.getElementById('dias-empty').textContent = 'Error cargando entradas.';
-                            document.getElementById('dias-empty').style.display = 'block';
-                        });
-                    }
-                }
-            });
-            closeBtn.addEventListener('click', () => {
-                panel.classList.remove('open');
-                openBtn.setAttribute('aria-expanded', 'false');
-                panel.setAttribute('aria-modal', 'false');
-            });
-            search.addEventListener('input', (e) => {
-                filterAndRender(allDias, e.target.value);
-            });
+        const calmado = matchMedia('(prefers-reduced-motion: reduce)').matches;
+        const capas = [...document.querySelectorAll('#caidos-lista section')].map((tarjeta, i) => {
+            const capa = document.createElement('div');
+            capa.className = 'vivo';
+            capa.setAttribute('aria-hidden', 'true');
+            capa.append(...[...tarjeta.children].map(hijo => hijo.cloneNode(true)));
+            tarjeta.appendChild(capa);
+            const animacion = capa.animate(
+                calmado ? [{ opacity: 1 }, { opacity: 0 }]
+                        : [{ clipPath: 'inset(0 0 0 0)' }, { clipPath: 'inset(0 0 0 100%)' }],
+                // 1,5 s en vida antes del chasquido
+                { duration: 1600, delay: 1500 + i * 250, fill: 'both' }
+            );
+            return { capa, animacion };
         });
-    })();
+
+        const lienzo = document.createElement('canvas');
+        lienzo.id = 'polvo';
+        lienzo.width = innerWidth;
+        lienzo.height = innerHeight;
+        document.body.appendChild(lienzo);
+        const ctx = lienzo.getContext('2d');
+        let granos = [];
+
+        function dibujar() {
+            if (actual !== turno) return;
+            ctx.clearRect(0, 0, lienzo.width, lienzo.height);
+            capas.forEach(({ capa, animacion }) => {
+                const avance = animacion.effect.getComputedTiming().progress;
+                if (calmado || !(avance > 0 && avance < 1)) return;
+                const caja = capa.getBoundingClientRect();
+                for (let n = 0; n < 14; n++) {
+                    granos.push({
+                        x: caja.left + caja.width * avance,
+                        y: caja.top + Math.random() * caja.height,
+                        vx: .5 + Math.random() * 2.5,
+                        vy: -Math.random() * 1.5,
+                        lado: 1 + Math.random() * 3,
+                        vida: 1,
+                        color: ['#e50914', '#6e0207', '#f3eded', '#b9adad'][n % 4]
+                    });
+                }
+            });
+            granos = granos.filter(g => g.vida > 0);
+            granos.forEach(g => {
+                g.x += g.vx;
+                g.y += g.vy;
+                g.vida -= .012;
+                ctx.globalAlpha = Math.max(g.vida, 0);
+                ctx.fillStyle = g.color;
+                ctx.fillRect(g.x, g.y, g.lado, g.lado);
+            });
+            if (granos.length || capas.some(c => c.animacion.playState !== 'finished')) {
+                requestAnimationFrame(dibujar);
+            } else {
+                capas.forEach(c => c.capa.remove());
+                lienzo.remove();
+            }
+        }
+        requestAnimationFrame(dibujar);
+    });
+
+    document.addEventListener('DOMContentLoaded', cargarPersonajes);
+    // Diario: se carga la primera vez que se abre el modal
+    const botonDiario = document.getElementById('open-dias');
+    const diario = document.getElementById('diario');
+    const contenidoDiario = document.getElementById('diario-contenido');
+    let diarioCargado = false;
+    const botonOrden = document.getElementById('orden-diario');
+    let recientesPrimero = true;
+
+    // El último dato del JSON es el más reciente
+    function mostrarDiario() {
+        const articulos = [...contenidoDiario.querySelectorAll('article')];
+        articulos.sort((a, b) => (a.dataset.posicion - b.dataset.posicion) * (recientesPrimero ? -1 : 1));
+        contenidoDiario.append(...articulos);
+        contenidoDiario.scrollTop = 0;
+    }
+    botonOrden.addEventListener('click', () => {
+        recientesPrimero = !recientesPrimero;
+        const orden = recientesPrimero ? 'Más recientes primero' : 'Más antiguos primero';
+        botonOrden.textContent = recientesPrimero ? '↓' : '↑';
+        botonOrden.title = orden;
+        botonOrden.setAttribute('aria-label', `${orden}. Cambiar orden`);
+        mostrarDiario();
+    });
+
+    async function cargarDiario() {
+        contenidoDiario.textContent = 'Cargando el diario...';
+        const urls = [
+            "https://raw.githubusercontent.com/elturnoeternojamascaera/24-7/refs/heads/main/dias.json",
+            "https://raw.githubusercontent.com/elturnoeternojamascaera/24_7/main/dias.json",
+            "./dias.json"
+        ];
+        for (const url of urls) {
+            try {
+                const respuesta = await fetch(url);
+                if (!respuesta.ok) throw new Error(`Error HTTP ${respuesta.status}`);
+                const dias = await respuesta.json();
+                const entradas = dias.map((dia, posicion) => {
+                    const articulo = document.createElement('article');
+                    articulo.dataset.posicion = posicion;
+                    const titulo = document.createElement('h3');
+                    titulo.textContent = `Día ${dia.day}`;
+                    articulo.appendChild(titulo);
+                    // [INTRO] marca un salto de párrafo
+                    dia.content.split('[INTRO]').forEach(texto => {
+                        const parrafo = document.createElement('p');
+                        parrafo.textContent = texto.trim();
+                        articulo.appendChild(parrafo);
+                    });
+                    return articulo;
+                });
+                contenidoDiario.replaceChildren(...entradas);
+                mostrarDiario();
+                diarioCargado = true;
+                return;
+            } catch (error) {
+                console.warn(`No se pudo cargar el diario desde ${url}`, error);
+            }
+        }
+        contenidoDiario.textContent = 'No se pudo cargar el diario. Cierra y vuelve a abrirlo para reintentar.';
+    }
+
+    botonDiario.addEventListener('click', () => {
+        diario.showModal();
+        botonDiario.setAttribute('aria-expanded', 'true');
+        if (!diarioCargado) cargarDiario();
+    });
+    document.getElementById('cerrar-diario').addEventListener('click', () => diario.close());
+    // Cerrar al pulsar fuera (Esc ya funciona solo)
+    diario.addEventListener('click', e => { if (e.target === diario) diario.close(); });
+    diario.addEventListener('close', () => botonDiario.setAttribute('aria-expanded', 'false'));
 </script>
 
 </html>
