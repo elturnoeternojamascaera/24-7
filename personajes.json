@@ -35,10 +35,6 @@
         {
             "Titulo": "Gambito, Remy LeMañerú",
             "Descripcion": "La nueva promesa de soporte. Llamado a ser líder de las generaciones venideras cuando no quede nadie"
-        },
-        {
-            "Titulo": "Nomar",
-            "Descripcion": "Un guerrero que toda su vida ha vivido en otros reinos subacuaticos. Actualmernte milita en el reino submarino de Liebheria"
         }
     ],
 
@@ -70,7 +66,11 @@
         {
             "Titulo": "David",
             "Descripcion": "David 1, no relacionado con Mr.Fantastico"
-        },        
+        },
+        {
+            "Titulo": "Nomar",
+            "Descripcion": "Un guerrero que toda su vida ha vivido en otros reinos subacuaticos. Actualmernte milita en el reino submarino de Liebheria"
+        },    
         {
             "Titulo": "Unai",
             "Descripcion": "Unai"
