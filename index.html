@@ -17,21 +17,26 @@
             color: var(--texto);
             font: 1.05rem/1.65 Barlow, Arial, sans-serif;
             min-height: 100vh;
+            overflow-x: hidden;
         }
         h1, h2, h3, button { text-transform: uppercase; }
 
+        /* Título de acero que persigue al ratón */
         .titulo {
             font: clamp(5rem, 22vw, 15rem)/1.1 Anton, Impact, sans-serif;
+            white-space: nowrap;
             text-align: center;
             padding: 3rem 1rem 0;
-            background: linear-gradient(180deg, #fff 15%, #ff3b44 45%, var(--rojo) 65%, var(--sangre));
+            background: linear-gradient(180deg, #fff 12%, #dfe5ec 35%, #8b95a3 50%, #f4f7fa 58%, #aab3bf 75%, #59616d 92%);
             -webkit-background-clip: text;
             background-clip: text;
             color: transparent;
-            filter: drop-shadow(0 6px 0 #2a0003) drop-shadow(0 0 30px rgba(229, 9, 20, .55));
-            animation: entrada 1.4s cubic-bezier(.2, .8, .2, 1) both;
+            filter: drop-shadow(0 8px 0 #74070d);
+            will-change: translate;
+            transition: translate .5s ease-out;
+            animation: entrada 1.2s cubic-bezier(.2, .8, .2, 1) both;
         }
-        @keyframes entrada { from { opacity: 0; transform: scale(1.35); letter-spacing: .15em; } }
+        @keyframes entrada { from { opacity: 0; transform: scale(1.35); } }
 
         .dias-toggle { text-align: center; padding: 1.5rem 1rem 3rem; }
         button {
@@ -81,19 +86,8 @@
         .contenido > section:last-child h2 { border: 0; color: var(--rojo); }
         .contenido > section:last-child p { margin-inline: auto; }
 
-        @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+        @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
 
-        /* Título de acero que persigue al ratón */
-        body { overflow-x: hidden; }
-        .titulo { background: none; filter: none; white-space: nowrap; }
-        .letra { display: inline-block; white-space: pre; }
-        .letra span {
-            display: block;
-            background: linear-gradient(180deg, #fff 12%, #dfe5ec 35%, #8b95a3 50%, #f4f7fa 58%, #aab3bf 75%, #59616d 92%);
-            -webkit-background-clip: text;
-            background-clip: text;
-            filter: drop-shadow(0 3px 0 #9c0b13) drop-shadow(0 3px 0 #74070d) drop-shadow(0 3px 0 #4c0308) drop-shadow(0 6px 12px rgba(0,0,0,.9));
-        }
         /* Modal del diario */
         html:has(dialog[open]) { overflow: hidden; }
         #diario { margin: auto; width: min(94vw, 46rem); max-height: 85vh; background: #170304; color: var(--texto); border: 0; border-top: 5px solid var(--rojo); }
@@ -122,6 +116,44 @@
         #caidos-lista section { position: relative; }
         .vivo { position: absolute; inset: -5px 0 0; padding: 1.25rem; color: var(--texto); background: linear-gradient(165deg, #3a0509, #170304 60%); border-top: 5px solid var(--rojo); }
         #polvo { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 5; }
+        /* Glitch entre las dos épocas del diario */
+        #diario-contenido article[data-era="1"] { border-color: #2ee6ff; }
+        .grieta { position: relative; margin: 1rem 0 3rem; padding: 1.5rem 0; text-align: center; font: 3rem/1 Anton, Impact, sans-serif; letter-spacing: .15em; border-block: 2px dashed var(--rojo); }
+        .grieta::before, .grieta::after { content: attr(data-texto); position: absolute; inset: 1.5rem 0 auto; mix-blend-mode: screen; animation: cortar 1.3s steps(1) infinite; }
+        .grieta::before { color: #2ee6ff; translate: -5px 0; }
+        .grieta::after { color: #e50914; translate: 5px 0; animation-delay: -.6s; }
+        @keyframes cortar {
+            0% { clip-path: inset(0 0 70% 0); }
+            20% { clip-path: inset(40% 0 25% 0); transform: translateX(8px); }
+            40% { clip-path: inset(75% 0 0 0); transform: translateX(-8px); }
+            60% { clip-path: inset(15% 0 60% 0); }
+            80%, 100% { clip-path: inset(0 0 100% 0); }
+        }
+        #diario.glitch[open] { animation: sacudida .5s steps(2) 1; }
+        @keyframes sacudida {
+            20% { transform: translateX(-10px) skewX(3deg); filter: hue-rotate(90deg); }
+            50% { transform: translateX(8px) skewX(-4deg); filter: invert(1); }
+            80% { transform: translateX(-4px); filter: hue-rotate(-90deg); }
+        }
+        /* Círculo de puntos negros detrás del título */
+        body::before {
+            --d: clamp(20rem, 80vw, 34rem);
+            content: "";
+            position: absolute;
+            z-index: -1;
+            width: var(--d);
+            height: var(--d);
+            left: calc(50% - var(--d) / 2);
+            top: max(0px, calc(3rem + clamp(5rem, 22vw, 15rem) * .55 - var(--d) / 2));
+            /* Los puntos se desvanecen hacia fuera, sin borde cortado */
+            -webkit-mask-image: radial-gradient(closest-side, #000 30%, transparent 95%);
+            mask-image: radial-gradient(closest-side, #000 30%, transparent 95%);
+            background: radial-gradient(circle, #000 42%, transparent 46%) 0 0 / 18px 18px;
+            rotate: 12deg;
+            scale: 1.15 .8;
+            animation: flotar 4s ease-in-out infinite alternate;
+        }
+        @keyframes flotar { from { translate: 0 -8px; } to { translate: 0 8px; } }
     </style>
 </head>
 
@@ -130,7 +162,7 @@
     <h1 class="titulo">EL UCS</h1>
 
     <!-- Nuevo: botón para abrir listado de días -->
-    <div class="dias-toggle" aria-hidden="false">
+    <div class="dias-toggle">
         <button id="open-dias" type="button" aria-expanded="false">Diario de Los Soportadores</button>
     </div>
 
@@ -184,56 +216,17 @@
         </header>
         <div id="diario-contenido"></div>
     </dialog>
-</body>
 
 <script>
     async function cargarPersonajes() {
-        const remoteCandidates = [
-            "https://raw.githubusercontent.com/elturnoeternojamascaera/24-7/main/personajes.json",
-            "https://raw.githubusercontent.com/elturnoeternojamascaera/24_7/main/personajes.json"
-        ];
-
-        const localFallback = "./personajes.json";
-
-        async function cargar(url) {
-            const respuesta = await fetch(url);
-
-            if (!respuesta.ok) {
-                throw new Error(`Error HTTP ${respuesta.status}: ${url}`);
-            }
-
-            return respuesta.json();
-        }
-
-        let datos = null;
-
-        for (const url of remoteCandidates) {
-            try {
-                datos = await cargar(url);
-                break;
-            } catch (error) {
-                console.warn(`No se pudo cargar desde ${url}`);
-            }
-        }
-
+        const datos = await cargarArchivo('personajes.json');
+        const guardianes = document.getElementById('guardianes-lista');
         if (!datos) {
-            try {
-                datos = await cargar(localFallback);
-            } catch (error) {
-                console.error("No se pudo cargar personajes.json:", error);
-                return;
-            }
+            guardianes.textContent = 'No se pudieron cargar los personajes. Recarga la página.';
+            return;
         }
-
-        renderizarPersonajes(
-            datos.personajes,
-            document.getElementById('guardianes-lista')
-        );
-
-        renderizarPersonajes(
-            datos.caidos,
-            document.getElementById('caidos-lista')
-        );
+        renderizarPersonajes(datos.personajes, guardianes);
+        renderizarPersonajes(datos.caidos, document.getElementById('caidos-lista'));
     }
 
     function renderizarPersonajes(personajes, contenedor) {
@@ -256,44 +249,15 @@
         });
     }
 
-    // Cada letra salta hacia delante cuando el ratón se acerca
     const titulo = document.querySelector('.titulo');
-    const texto = titulo.textContent;
-    titulo.setAttribute('aria-label', texto);
-    titulo.textContent = '';
-    const letras = [...texto].map((caracter, i) => {
-        const letra = document.createElement('span');
-        const cara = document.createElement('span');
-        letra.className = 'letra';
-        letra.setAttribute('aria-hidden', 'true');
-        cara.textContent = caracter;
-        letra.appendChild(cara);
-        titulo.appendChild(letra);
-        return letra;
-    });
 
+    // El título se mueve ligeramente con el ratón; la suavidad la pone el CSS
     if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
-        // Todo el título persigue al ratón, con suavidad
-        let x = 0, y = 0, vx = 0, vy = 0, mx = 0, my = 0, activo = false;
-        function animar() {
-            vx = (vx + (mx - x) * .03) * .8;
-            vy = (vy + (my - y) * .03) * .8;
-            x += vx;
-            y += vy;
-            titulo.style.translate = `${x.toFixed(1)}px ${y.toFixed(1)}px`;
-            activo = Math.abs(mx - x) + Math.abs(my - y) + Math.abs(vx) + Math.abs(vy) > .2;
-            if (activo) requestAnimationFrame(animar);
-        }
-        function seguir(nx, ny) {
-            mx = nx;
-            my = ny;
-            if (!activo) { activo = true; requestAnimationFrame(animar); }
-        }
         window.addEventListener('pointermove', e => {
-            seguir((e.clientX / innerWidth - .5) * innerWidth * .12,
-                   (e.clientY / innerHeight - .5) * 40);
+            const x = (e.clientX / innerWidth - .5) * 20;
+            const y = (e.clientY / innerHeight - .5) * 10;
+            titulo.style.translate = `${x}px ${y}px`;
         });
-        document.documentElement.addEventListener('pointerleave', () => seguir(0, 0));
     }
 
     // Cada sección cambia entre grid y lista por separado
@@ -324,7 +288,8 @@
             tarjeta.appendChild(capa);
             const animacion = capa.animate(
                 calmado ? [{ opacity: 1 }, { opacity: 0 }]
-                        : [{ clipPath: 'inset(0 0 0 0)' }, { clipPath: 'inset(0 0 0 100%)' }],
+                        : [{ clipPath: 'polygon(0% 0%, 300% 0%, 300% 300%, 0% 300%, 0% 0%)' },
+                           { clipPath: 'polygon(200% 0%, 300% 0%, 300% 300%, 0% 300%, 0% 200%)' }],
                 // 1,5 s en vida antes del chasquido
                 { duration: 1600, delay: 1500 + i * 250, fill: 'both' }
             );
@@ -346,10 +311,13 @@
                 const avance = animacion.effect.getComputedTiming().progress;
                 if (calmado || !(avance > 0 && avance < 1)) return;
                 const caja = capa.getBoundingClientRect();
-                for (let n = 0; n < 14; n++) {
+                if (caja.bottom < 0 || caja.top > innerHeight) return;
+                for (let n = 0; n < 4 && granos.length < 450; n++) {
+                    const desde = Math.max(0, 2 * avance - 1);
+                    const u = desde + Math.random() * (Math.min(1, 2 * avance) - desde);
                     granos.push({
-                        x: caja.left + caja.width * avance,
-                        y: caja.top + Math.random() * caja.height,
+                        x: caja.left + caja.width * u,
+                        y: caja.top + caja.height * (2 * avance - u),
                         vx: .5 + Math.random() * 2.5,
                         vy: -Math.random() * 1.5,
                         lado: 1 + Math.random() * 3,
@@ -362,7 +330,7 @@
             granos.forEach(g => {
                 g.x += g.vx;
                 g.y += g.vy;
-                g.vida -= .012;
+                g.vida -= .025;
                 ctx.globalAlpha = Math.max(g.vida, 0);
                 ctx.fillStyle = g.color;
                 ctx.fillRect(g.x, g.y, g.lado, g.lado);
@@ -377,12 +345,14 @@
         requestAnimationFrame(dibujar);
     });
 
-    document.addEventListener('DOMContentLoaded', cargarPersonajes);
+    cargarPersonajes();
+
     // Diario: se carga la primera vez que se abre el modal
     const botonDiario = document.getElementById('open-dias');
     const diario = document.getElementById('diario');
     const contenidoDiario = document.getElementById('diario-contenido');
     let diarioCargado = false;
+    let diarioCargando = false;
     const botonOrden = document.getElementById('orden-diario');
     let recientesPrimero = true;
 
@@ -391,6 +361,9 @@
         const articulos = [...contenidoDiario.querySelectorAll('article')];
         articulos.sort((a, b) => (a.dataset.posicion - b.dataset.posicion) * (recientesPrimero ? -1 : 1));
         contenidoDiario.append(...articulos);
+        grieta.remove();
+        const cambio = articulos.find(a => a.dataset.era !== articulos[0].dataset.era);
+        if (cambio) cambio.before(grieta);
         contenidoDiario.scrollTop = 0;
     }
     botonOrden.addEventListener('click', () => {
@@ -402,52 +375,78 @@
         mostrarDiario();
     });
 
-    async function cargarDiario() {
-        contenidoDiario.textContent = 'Cargando el diario...';
-        const urls = [
-            "https://raw.githubusercontent.com/elturnoeternojamascaera/24-7/refs/heads/main/dias.json",
-            "https://raw.githubusercontent.com/elturnoeternojamascaera/24_7/main/dias.json",
-            "./dias.json"
+    async function cargarArchivo(archivo) {
+        const bases = [
+            "https://raw.githubusercontent.com/elturnoeternojamascaera/24-7/refs/heads/main/",
+            "https://raw.githubusercontent.com/elturnoeternojamascaera/24_7/main/",
+            "./"
         ];
-        for (const url of urls) {
+        for (const base of bases) {
             try {
-                const respuesta = await fetch(url);
+                const respuesta = await fetch(base + archivo);
                 if (!respuesta.ok) throw new Error(`Error HTTP ${respuesta.status}`);
-                const dias = await respuesta.json();
-                const entradas = dias.map((dia, posicion) => {
-                    const articulo = document.createElement('article');
-                    articulo.dataset.posicion = posicion;
-                    const titulo = document.createElement('h3');
-                    titulo.textContent = `Día ${dia.day}`;
-                    articulo.appendChild(titulo);
-                    // [INTRO] marca un salto de párrafo
-                    dia.content.split('[INTRO]').forEach(texto => {
-                        const parrafo = document.createElement('p');
-                        parrafo.textContent = texto.trim();
-                        articulo.appendChild(parrafo);
-                    });
-                    return articulo;
-                });
-                contenidoDiario.replaceChildren(...entradas);
-                mostrarDiario();
-                diarioCargado = true;
-                return;
+                return await respuesta.json();
             } catch (error) {
-                console.warn(`No se pudo cargar el diario desde ${url}`, error);
+                console.warn(`No se pudo cargar ${base}${archivo}`, error);
             }
         }
-        contenidoDiario.textContent = 'No se pudo cargar el diario. Cierra y vuelve a abrirlo para reintentar.';
+        return null;
     }
+
+    function crearEntrada(dia, era, posicion) {
+        const articulo = document.createElement('article');
+        articulo.dataset.era = era;
+        articulo.dataset.posicion = posicion;
+        const titulo = document.createElement('h3');
+        titulo.textContent = `Día ${dia.day}`;
+        articulo.appendChild(titulo);
+        // [INTRO] marca un salto de párrafo
+        dia.content.split('[INTRO]').forEach(texto => {
+            const parrafo = document.createElement('p');
+            parrafo.textContent = texto.trim();
+            articulo.appendChild(parrafo);
+        });
+        return articulo;
+    }
+
+    async function cargarDiario() {
+        diarioCargando = true;
+        contenidoDiario.textContent = 'Cargando el diario...';
+        // Primero el antiguo y después el nuevo
+        const archivos = await Promise.all(['dias.json', 'dias_postdoomsday.json'].map(cargarArchivo));
+        let posicion = 0;
+        const entradas = archivos.flatMap((dias, era) =>
+            (dias || []).map(dia => crearEntrada(dia, era, posicion++)));
+        contenidoDiario.replaceChildren(...entradas);
+        mostrarDiario();
+
+        diarioCargando = false;
+        diarioCargado = archivos.every(Boolean);
+        if (!diarioCargado) {
+            const aviso = document.createElement('p');
+            aviso.textContent = 'Falta una parte del diario. Cierra y vuelve a abrirlo para reintentar.';
+            contenidoDiario.prepend(aviso);
+        }
+    }
+
+    // Grieta con glitch entre las dos épocas
+    const grieta = document.createElement('div');
+    grieta.className = 'grieta';
+    grieta.textContent = grieta.dataset.texto = 'DOOMSDAY';
+    new IntersectionObserver(([entrada]) => {
+        diario.classList.toggle('glitch', entrada.isIntersecting);
+    }, { root: contenidoDiario, rootMargin: '-25% 0px' }).observe(grieta);
 
     botonDiario.addEventListener('click', () => {
         diario.showModal();
         botonDiario.setAttribute('aria-expanded', 'true');
-        if (!diarioCargado) cargarDiario();
+        if (!diarioCargado && !diarioCargando) cargarDiario();
     });
     document.getElementById('cerrar-diario').addEventListener('click', () => diario.close());
     // Cerrar al pulsar fuera (Esc ya funciona solo)
     diario.addEventListener('click', e => { if (e.target === diario) diario.close(); });
     diario.addEventListener('close', () => botonDiario.setAttribute('aria-expanded', 'false'));
 </script>
+</body>
 
 </html>
