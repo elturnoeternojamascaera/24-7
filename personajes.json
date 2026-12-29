@@ -36,8 +36,8 @@
             "Titulo": "Gambito, Remy LeMañerú",
             "Descripcion": "La nueva promesa de soporte. Llamado a ser líder de las generaciones venideras cuando no quede nadie"
         },
-        { "Titulo": "Bruno Velazquez", "Descripcion": "" },
-        { "Titulo": "Kevin Alejandro Guadamud", "Descripcion": "" }
+        { "Titulo": "Bruno Banner", "Descripcion": "Bruno aplasta." },
+        { "Titulo": "Kevitan Marvel", "Descripcion": "Siempre ausente." }
     ],
 
     "fase0": [
@@ -103,7 +103,7 @@
     ],
     "fase4": [
         { "Titulo": "Carlos Martinez", "Descripcion": "" },
-        { "Titulo": "Izan de dios", "Descripcion": "" },
+        { "Titulo": "Izan de dios", "Descripcion": "Alabado sea" },
         { "Titulo": "Marcos Arteaga", "Descripcion": "" },
         { "Titulo": "Maria Larrea", "Descripcion": "" },
         { "Titulo": "Omar Mahmoud", "Descripcion": "" },
