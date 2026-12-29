@@ -35,86 +35,78 @@
         {
             "Titulo": "Gambito, Remy LeMañerú",
             "Descripcion": "La nueva promesa de soporte. Llamado a ser líder de las generaciones venideras cuando no quede nadie"
-        }
+        },
+        { "Titulo": "Bruno Velazquez", "Descripcion": "" },
+        { "Titulo": "Kevin Alejandro Guadamud", "Descripcion": "" }
     ],
 
-    "fase1": [
+    "fase0": [
         { "Titulo": "Agustín Niccolai", "Descripcion": "" },
         { "Titulo": "Alejandro I el breve", "Descripcion": "" },
-        { "Titulo": "Alexis Keramissanos", "Descripcion": "" },
-        { "Titulo": "Alvaro Gamero", "Descripcion": "" },
-        { "Titulo": "Carmen Isaza", "Descripcion": "" },
         { "Titulo": "Daniel Ibañez", "Descripcion": "" },
         { "Titulo": "Felipe Laso", "Descripcion": "" },
         { "Titulo": "Fermin Garatea", "Descripcion": "" },
-        { "Titulo": "Geovanni", "Descripcion": "" },
+        { "Titulo": "Geovanni Lovo", "Descripcion": "" },
         { "Titulo": "Haritz Garcia", "Descripcion": "" },
         { "Titulo": "Isa Kapov", "Descripcion": "" },
-        { "Titulo": "Ion Sastre", "Descripcion": "" },
-        { "Titulo": "Jesus Bastida", "Descripcion": "" },
         { "Titulo": "Jesus Nieto", "Descripcion": "" },
         { "Titulo": "Jesus Palop", "Descripcion": "" },
-        { "Titulo": "Jon Hidalgo", "Descripcion": "" },
         { "Titulo": "Jose Ramon Albarat", "Descripcion": "" },
         { "Titulo": "Patxi Barandiaran", "Descripcion": "" },
         { "Titulo": "Salih Talipov", "Descripcion": "" },
         { "Titulo": "Sergio Berruetta", "Descripcion": "" },
-        { "Titulo": "Unai Azanza", "Descripcion": "" },
-        { "Titulo": "Xavier Perez", "Descripcion": "" }
+        { "Titulo": "Unai Azanza", "Descripcion": "" }
     ],
-    "fase1.1": [
-        { "Titulo": "Alex", "Descripcion": "" },
+    "fase1": [
+        { "Titulo": "Xavier Perez", "Descripcion": "" },
+        { "Titulo": "Jesus Bastida", "Descripcion": "" },
+        { "Titulo": "Ion Sastre", "Descripcion": "" },
+        { "Titulo": "Alvaro Gamero", "Descripcion": "" },
+        { "Titulo": "Alexis Keramissanos", "Descripcion": "" },
+        { "Titulo": "Alex Gonzalez", "Descripcion": "" },
         { "Titulo": "Beñat Escudero", "Descripcion": "" },
+        { "Titulo": "Carmen Isaza", "Descripcion": "" },
         { "Titulo": "Daniel Echeverri", "Descripcion": "" },
-        { "Titulo": "Ellande", "Descripcion": "" },
         { "Titulo": "Haritza Martinez", "Descripcion": "" },
         { "Titulo": "Iker Aldabe", "Descripcion": "" },
         { "Titulo": "Imanol Vera", "Descripcion": "" },
-        { "Titulo": "Jon Ander", "Descripcion": "" },
-        { "Titulo": "Koldo imaz", "Descripcion": "" },
-        { "Titulo": "Marta Salas", "Descripcion": "" },
-        { "Titulo": "Mikel Furtado", "Descripcion": "" },
-        { "Titulo": "Sara El Hasnoui", "Descripcion": "" },
-        { "Titulo": "Stefan", "Descripcion": "" },
+        { "Titulo": "Jon Ander Iñigo", "Descripcion": "" },
+        { "Titulo": "Koldo Imaz", "Descripcion": "" },
+        { "Titulo": "Stefan Barhan", "Descripcion": "" },
         { "Titulo": "Visay Chilaka", "Descripcion": "" },
-        { "Titulo": "Yasmina", "Descripcion": "" }
+        { "Titulo": "Yasmina Gale", "Descripcion": "" }
     ],
     "fase2": [
         { "Titulo": "Ander Feligreras", "Descripcion": "" },
-        { "Titulo": "Bruno Velazquez", "Descripcion": "" },
+        { "Titulo": "Mikel Furtado", "Descripcion": "" },
         { "Titulo": "Cristian Meneses", "Descripcion": "" },
         { "Titulo": "Daniel Zacarias", "Descripcion": "" },
-        { "Titulo": "Estibaliz", "Descripcion": "" },
+        { "Titulo": "Estibaliz Castillo", "Descripcion": "" },
         { "Titulo": "Ivan Lacosta", "Descripcion": "" },
         { "Titulo": "Kristian Lerga", "Descripcion": "" },
         { "Titulo": "Lorenzo Aceituno", "Descripcion": "" },
         { "Titulo": "Mikel Furtado", "Descripcion": "" },
-        { "Titulo": "Patricia", "Descripcion": "" },
+        { "Titulo": "Patricia Milagros", "Descripcion": "" },
         { "Titulo": "Walther Panesso", "Descripcion": "" }
     ],
     "fase3": [
-        { "Titulo": "Asier", "Descripcion": "" },
+        { "Titulo": "Asier Arreseigor", "Descripcion": "" },
         { "Titulo": "David Andueza", "Descripcion": "" },
-        { "Titulo": "Diego", "Descripcion": "" },
-        { "Titulo": "Iñaki", "Descripcion": "" },
-        { "Titulo": "Iker Toledano", "Descripcion": "" },
-        { "Titulo": "Juanma", "Descripcion": "" },
-        { "Titulo": "Julia", "Descripcion": "" },
-        { "Titulo": "Julio", "Descripcion": "" },
-        { "Titulo": "Peio", "Descripcion": "" },
+        { "Titulo": "Diego Mesas", "Descripcion": "" },
+        { "Titulo": "Iñaki Fidalgo", "Descripcion": "" },
+        { "Titulo": "Juanma Garrido", "Descripcion": "" },
+        { "Titulo": "Julia Ugarte", "Descripcion": "" },
+        { "Titulo": "Julio Ochando", "Descripcion": "" },
+        { "Titulo": "Peio Oraa", "Descripcion": "" },
         { "Titulo": "Unai Gallardon", "Descripcion": "" },
         { "Titulo": "Yago Alvarez", "Descripcion": "" }
     ],
     "fase4": [
-        { "Titulo": "Asier", "Descripcion": "" },
         { "Titulo": "Carlos Martinez", "Descripcion": "" },
-        { "Titulo": "David", "Descripcion": "" },
-        { "Titulo": "Erik Prin", "Descripcion": "" },
         { "Titulo": "Izan de dios", "Descripcion": "" },
         { "Titulo": "Marcos Arteaga", "Descripcion": "" },
         { "Titulo": "Maria Larrea", "Descripcion": "" },
-        { "Titulo": "Martin", "Descripcion": "" },
-        { "Titulo": "Omar", "Descripcion": "" },
-        { "Titulo": "Sebas", "Descripcion": "" }
+        { "Titulo": "Omar Mahmoud", "Descripcion": "" },
+        { "Titulo": "Sebas Chaparro", "Descripcion": "" }
     ]
 }
