@@ -78,6 +78,11 @@
         h3 { font: 800 1.7rem/1.1 "Barlow Condensed", Impact, sans-serif; margin-bottom: .6rem; }
         .lista h3:last-child { margin-bottom: 0; }
 
+        /* Contadores: por sección y total de bajas */
+        .contador { margin-left: auto; margin-right: .75rem; color: var(--acero); }
+        .total-bajas { width: fit-content; margin: 0 auto 3rem; padding: 1rem 3rem; text-align: center; border-block: 3px solid var(--rojo); font: 800 1.4rem "Barlow Condensed", Impact, sans-serif; letter-spacing: .12em; text-transform: uppercase; }
+        .total-bajas strong { display: block; font: 4.5rem/1.1 Anton, Impact, sans-serif; }
+
         /* Los Caídos: en gris, en memoria */
         .caidos-section h2 { border-color: #6b6060; color: var(--acero); }
         .caidos-section .lista section { background: #151213; border-color: #6b6060; color: var(--acero); }
@@ -190,6 +195,8 @@
             </details>
         </section>
 
+        
+    <p class="total-bajas">Bajas totales <strong id="total-bajas">–</strong></p>
         <!-- Caídos por fases (la fase 3 son los snapeados) -->
 
         <section class="caidos-section">
@@ -264,6 +271,18 @@
         document.querySelectorAll('[data-fase]').forEach(lista => {
             renderizarPersonajes(datos[lista.dataset.fase], lista);
         });
+        mostrarContadores();
+    }
+
+    function mostrarContadores() {
+        document.querySelectorAll('.lista').forEach(lista => {
+            const contador = document.createElement('span');
+            contador.className = 'contador';
+            contador.textContent = lista.children.length;
+            lista.closest('section:has(details)').querySelector('h2').appendChild(contador);
+        });
+        document.getElementById('total-bajas').textContent =
+            document.querySelectorAll('.caidos-section .lista > section').length;
     }
 
     function renderizarPersonajes(personajes, contenedor) {
