@@ -13,12 +13,12 @@
             "Descripcion": "Cuentan las leyendas que es el soldado que antes hizo su aparición en el campo de batalla, pero sus llamas sindicales acaban de nacer."
         },
         {
-            "Titulo": "Magneto, Erik Maximov",
-            "Descripcion": "Un mutante capaz de atraer todas las incidencias, metales y el dolor de cubrir a sus iguales cuando caen en batalla."
-        },
-        {
             "Titulo": "Shang Chiker",
             "Descripcion": "Extrajo el poder de los 10 apéndices para poder mantener el equilibrio del soporteverso con su nuevo poder."
+        },
+        {
+            "Titulo": "Magneto, Erik Maximov",
+            "Descripcion": "Un mutante capaz de atraer todas las incidencias, metales y el dolor de cubrir a sus iguales cuando caen en batalla."
         },
         {
             "Titulo": "Gorkang",
@@ -36,8 +36,8 @@
             "Titulo": "Gambito, Remy LeMañerú",
             "Descripcion": "La nueva promesa de soporte. Llamado a ser líder de las generaciones venideras cuando no quede nadie"
         },
-        { "Titulo": "Bruno Banner", "Descripcion": "Bruno aplasta." },
-        { "Titulo": "Kevitan Marvel", "Descripcion": "Siempre ausente." }
+        { "Titulo": "Bruno Banner", "Descripcion": "Puede absorber energia Gammocay para acelerar su capacidad físicas al extremo, pero nunca más que Gorkang." },
+        { "Titulo": "Capitan Marvel, Kevin Danvers", "Descripcion": "Nunca presente por proteger mundos lejanos. Pese a ello, siempre presente cuando se le necesita." }
     ],
 
     "fase0": [
