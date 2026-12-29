@@ -132,9 +132,9 @@
         .fuego { width: 9rem; height: 9rem; margin: -4.5rem; background: radial-gradient(closest-side, #fff 10%, #ffd23f 30%, #ff6a00 55%, rgba(229, 9, 20, .7) 72%, transparent); }
         .escombro { width: 7px; height: 7px; margin: -3.5px; background: #ffb020; }
         /* Antepasados: homenaje dorado que se apaga a gris (solo CSS) */
-        .antepasados .lista section { position: relative; isolation: isolate; animation: honrar .8s ease-out both, apagar 3s ease-in-out both; animation-delay: calc(var(--i) * 120ms); }
-        .antepasados .lista section::before { content: ""; position: absolute; inset: 0; z-index: -1; background: radial-gradient(ellipse at top, #3a2a0c, #140f08 75%); opacity: 0; animation: oro 3s ease-in-out both; animation-delay: calc(var(--i) * 120ms); }
-        .antepasados .lista section::after { content: ""; position: absolute; inset: -5px 0 auto; height: 5px; background: #ffe9a8; opacity: 0; animation: destello 1.2s ease-out both; animation-delay: calc(var(--i) * 120ms + 300ms); }
+        .antepasados details[open] .lista section { position: relative; isolation: isolate; animation: honrar .8s ease-out both, apagar 3s ease-in-out both; animation-delay: calc(var(--i) * 120ms); }
+        .antepasados details[open] .lista section::before { content: ""; position: absolute; inset: 0; z-index: -1; background: radial-gradient(ellipse at top, #3a2a0c, #140f08 75%); opacity: 0; animation: oro 3s ease-in-out both; animation-delay: calc(var(--i) * 120ms); }
+        .antepasados details[open] .lista section::after { content: ""; position: absolute; inset: -5px 0 auto; height: 5px; background: #ffe9a8; opacity: 0; animation: destello 1.2s ease-out both; animation-delay: calc(var(--i) * 120ms + 300ms); }
         @keyframes honrar { from { opacity: 0; transform: translateY(14px); } }
         @keyframes apagar { 0%, 60% { color: #e8d6a8; border-color: #c9a24a; } }
         @keyframes oro { 0%, 60% { opacity: 1; } }
@@ -269,6 +269,8 @@
                 Porque cuando todos descansan... Los Soportadores vigilan.
             </p>
         </section>
+
+    <p >V 1.4</strong></p>
     </div>
     <dialog id="diario" aria-labelledby="diario-titulo">
         <header>
