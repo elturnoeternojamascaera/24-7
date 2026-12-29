@@ -1,5 +1,5 @@
 {
-    "personajes": [
+    "vivos": [
         {
             "Titulo": "Thor Ellandeson",
             "Descripcion": "El mayor de los guerreros procedente de tierras lejanas a 40 años luz de distancia para proteger soporte desde tiempos inmemoriables."
@@ -38,42 +38,83 @@
         }
     ],
 
-    "caidos": [
-        {
-            "Titulo": "Yago",
-            "Descripcion": "Hay gente que simplemente es inútil, eh. Tampoco tiene que ser la de 65. Bueno, es mayor, pero tampoco...."
-        },        
-        {
-            "Titulo": "Ivan",
-            "Descripcion": "Antiguamente llamado El Chaman, Donatello, El cerebro, El Soporte"
-        },        
-        {
-            "Titulo": "Cristian",
-            "Descripcion": "El Otorgador de Vida"
-        },        
-        {
-            "Titulo": "Kristian",
-            "Descripcion": "Letra K siempre prevalecerá"
-        },        
-        {
-            "Titulo": "Dani",
-            "Descripcion": "Para muchos, Mr.Increible"
-        },        
-        {
-            "Titulo": "Diego",
-            "Descripcion": "El alma mas inocente que ha pasado por el UCS"
-        },        
-        {
-            "Titulo": "David",
-            "Descripcion": "David 1, no relacionado con Mr.Fantastico"
-        },
-        {
-            "Titulo": "Nomar",
-            "Descripcion": "Un guerrero que toda su vida ha vivido en otros reinos subacuaticos. Actualmernte milita en el reino submarino de Liebheria"
-        },    
-        {
-            "Titulo": "Unai",
-            "Descripcion": "Unai"
-        }
+    "fase1": [
+        { "Titulo": "Agustín Niccolai", "Descripcion": "" },
+        { "Titulo": "Alejandro I el breve", "Descripcion": "" },
+        { "Titulo": "Alexis Keramissanos", "Descripcion": "" },
+        { "Titulo": "Alvaro Gamero", "Descripcion": "" },
+        { "Titulo": "Carmen Isaza", "Descripcion": "" },
+        { "Titulo": "Daniel Ibañez", "Descripcion": "" },
+        { "Titulo": "Felipe Laso", "Descripcion": "" },
+        { "Titulo": "Fermin Garatea", "Descripcion": "" },
+        { "Titulo": "Geovanni", "Descripcion": "" },
+        { "Titulo": "Haritz Garcia", "Descripcion": "" },
+        { "Titulo": "Isa Kapov", "Descripcion": "" },
+        { "Titulo": "Ion Sastre", "Descripcion": "" },
+        { "Titulo": "Jesus Bastida", "Descripcion": "" },
+        { "Titulo": "Jesus Nieto", "Descripcion": "" },
+        { "Titulo": "Jesus Palop", "Descripcion": "" },
+        { "Titulo": "Jon Hidalgo", "Descripcion": "" },
+        { "Titulo": "Jose Ramon Albarat", "Descripcion": "" },
+        { "Titulo": "Patxi Barandiaran", "Descripcion": "" },
+        { "Titulo": "Salih Talipov", "Descripcion": "" },
+        { "Titulo": "Sergio Berruetta", "Descripcion": "" },
+        { "Titulo": "Unai Azanza", "Descripcion": "" },
+        { "Titulo": "Xavier Perez", "Descripcion": "" }
+    ],
+    "fase1.1": [
+        { "Titulo": "Alex", "Descripcion": "" },
+        { "Titulo": "Beñat Escudero", "Descripcion": "" },
+        { "Titulo": "Daniel Echeverri", "Descripcion": "" },
+        { "Titulo": "Ellande", "Descripcion": "" },
+        { "Titulo": "Haritza Martinez", "Descripcion": "" },
+        { "Titulo": "Iker Aldabe", "Descripcion": "" },
+        { "Titulo": "Imanol Vera", "Descripcion": "" },
+        { "Titulo": "Jon Ander", "Descripcion": "" },
+        { "Titulo": "Koldo imaz", "Descripcion": "" },
+        { "Titulo": "Marta Salas", "Descripcion": "" },
+        { "Titulo": "Mikel Furtado", "Descripcion": "" },
+        { "Titulo": "Sara El Hasnoui", "Descripcion": "" },
+        { "Titulo": "Stefan", "Descripcion": "" },
+        { "Titulo": "Visay Chilaka", "Descripcion": "" },
+        { "Titulo": "Yasmina", "Descripcion": "" }
+    ],
+    "fase2": [
+        { "Titulo": "Ander Feligreras", "Descripcion": "" },
+        { "Titulo": "Bruno Velazquez", "Descripcion": "" },
+        { "Titulo": "Cristian Meneses", "Descripcion": "" },
+        { "Titulo": "Daniel Zacarias", "Descripcion": "" },
+        { "Titulo": "Estibaliz", "Descripcion": "" },
+        { "Titulo": "Ivan Lacosta", "Descripcion": "" },
+        { "Titulo": "Kristian Lerga", "Descripcion": "" },
+        { "Titulo": "Lorenzo Aceituno", "Descripcion": "" },
+        { "Titulo": "Mikel Furtado", "Descripcion": "" },
+        { "Titulo": "Patricia", "Descripcion": "" },
+        { "Titulo": "Walther Panesso", "Descripcion": "" }
+    ],
+    "fase3": [
+        { "Titulo": "Asier", "Descripcion": "" },
+        { "Titulo": "David Andueza", "Descripcion": "" },
+        { "Titulo": "Diego", "Descripcion": "" },
+        { "Titulo": "Iñaki", "Descripcion": "" },
+        { "Titulo": "Iker Toledano", "Descripcion": "" },
+        { "Titulo": "Juanma", "Descripcion": "" },
+        { "Titulo": "Julia", "Descripcion": "" },
+        { "Titulo": "Julio", "Descripcion": "" },
+        { "Titulo": "Peio", "Descripcion": "" },
+        { "Titulo": "Unai Gallardon", "Descripcion": "" },
+        { "Titulo": "Yago Alvarez", "Descripcion": "" }
+    ],
+    "fase4": [
+        { "Titulo": "Asier", "Descripcion": "" },
+        { "Titulo": "Carlos Martinez", "Descripcion": "" },
+        { "Titulo": "David", "Descripcion": "" },
+        { "Titulo": "Erik Prin", "Descripcion": "" },
+        { "Titulo": "Izan de dios", "Descripcion": "" },
+        { "Titulo": "Marcos Arteaga", "Descripcion": "" },
+        { "Titulo": "Maria Larrea", "Descripcion": "" },
+        { "Titulo": "Martin", "Descripcion": "" },
+        { "Titulo": "Omar", "Descripcion": "" },
+        { "Titulo": "Sebas", "Descripcion": "" }
     ]
 }
