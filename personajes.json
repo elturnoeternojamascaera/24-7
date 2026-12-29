@@ -58,9 +58,6 @@
         { "Titulo": "Unai Azanza", "Descripcion": "" }
     ],
     "fase1": [
-        { "Titulo": "Xavier Perez", "Descripcion": "" },
-        { "Titulo": "Jesus Bastida", "Descripcion": "" },
-        { "Titulo": "Ion Sastre", "Descripcion": "" },
         { "Titulo": "Alvaro Gamero", "Descripcion": "" },
         { "Titulo": "Alexis Keramissanos", "Descripcion": "" },
         { "Titulo": "Alex Gonzalez", "Descripcion": "" },
@@ -70,20 +67,22 @@
         { "Titulo": "Haritza Martinez", "Descripcion": "" },
         { "Titulo": "Iker Aldabe", "Descripcion": "" },
         { "Titulo": "Imanol Vera", "Descripcion": "" },
+        { "Titulo": "Ion Sastre", "Descripcion": "" },
+        { "Titulo": "Jesus Bastida", "Descripcion": "" },
         { "Titulo": "Jon Ander Iñigo", "Descripcion": "" },
         { "Titulo": "Koldo Imaz", "Descripcion": "" },
         { "Titulo": "Stefan Barhan", "Descripcion": "" },
         { "Titulo": "Visay Chilaka", "Descripcion": "" },
+        { "Titulo": "Xavier Perez", "Descripcion": "" },
         { "Titulo": "Yasmina Gale", "Descripcion": "" }
     ],
     "fase2": [
         { "Titulo": "Ander Feligreras", "Descripcion": "" },
-        { "Titulo": "Mikel Furtado", "Descripcion": "" },
         { "Titulo": "Cristian Meneses", "Descripcion": "" },
         { "Titulo": "Daniel Zacarias", "Descripcion": "" },
         { "Titulo": "Estibaliz Castillo", "Descripcion": "" },
         { "Titulo": "Ivan Lacosta", "Descripcion": "" },
-        { "Titulo": "Kristian Lerga", "Descripcion": "" },
+        { "Titulo": "Kristian Lerga", "Descripcion": "La ultima letra K" },
         { "Titulo": "Lorenzo Aceituno", "Descripcion": "" },
         { "Titulo": "Mikel Furtado", "Descripcion": "" },
         { "Titulo": "Patricia Milagros", "Descripcion": "" },
@@ -99,7 +98,7 @@
         { "Titulo": "Julio Ochando", "Descripcion": "" },
         { "Titulo": "Peio Oraa", "Descripcion": "" },
         { "Titulo": "Unai Gallardon", "Descripcion": "" },
-        { "Titulo": "Yago Alvarez", "Descripcion": "" }
+        { "Titulo": "Yago Alvarez", "Descripcion": "Hay gente que simplemente inútil, eh. TAmpoco tiene que ser la de 65. Bueno, es mayor, pero tampoco...." }
     ],
     "fase4": [
         { "Titulo": "Carlos Martinez", "Descripcion": "" },
