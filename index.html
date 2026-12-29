@@ -63,12 +63,12 @@
         p { max-width: 70ch; margin-bottom: 1rem; }
         strong { color: #ff4a52; }
 
-        #guardianes-lista, #caidos-lista {
+        .lista {
             display: grid;
             grid-template-columns: repeat(auto-fill, minmax(min(100%, 16rem), 1fr));
             gap: 1.25rem;
         }
-        #guardianes-lista section, #caidos-lista section {
+        .lista section {
             background: linear-gradient(165deg, #3a0509, #170304 60%);
             border-top: 5px solid var(--rojo);
             padding: 1.25rem;
@@ -76,10 +76,11 @@
         }
         #guardianes-lista section:hover { transform: translateY(-5px); box-shadow: 0 10px 30px rgba(229, 9, 20, .4); }
         h3 { font: 800 1.7rem/1.1 "Barlow Condensed", Impact, sans-serif; margin-bottom: .6rem; }
+        .lista h3:last-child { margin-bottom: 0; }
 
         /* Los Caídos: en gris, en memoria */
         .caidos-section h2 { border-color: #6b6060; color: var(--acero); }
-        #caidos-lista section { background: #151213; border-color: #6b6060; color: var(--acero); }
+        .caidos-section .lista section { background: #151213; border-color: #6b6060; color: var(--acero); }
 
         /* Escena postcréditos: fundido a negro */
         .contenido > section:last-child { background: #000; text-align: center; padding: 3rem 1.5rem; border-block: 2px solid var(--sangre); }
@@ -111,7 +112,7 @@
         .vista svg { display: block; width: 100%; height: 100%; fill: currentColor; }
         .vista .icono-cuadros, .en-lista .vista .icono-lineas { display: none; }
         .en-lista .vista .icono-cuadros { display: block; }
-        .en-lista #guardianes-lista, .en-lista #caidos-lista { grid-template-columns: 1fr; }
+        .en-lista .lista { grid-template-columns: 1fr; }
         /* El chasquido: capa "en vida" sobre cada tarjeta gris */
         #caidos-lista section { position: relative; }
         .vivo { position: absolute; inset: -5px 0 0; padding: 1.25rem; color: var(--texto); background: linear-gradient(165deg, #3a0509, #170304 60%); border-top: 5px solid var(--rojo); }
@@ -185,16 +186,49 @@
             <button class="vista" type="button" aria-label="Ver en lista" title="Ver en lista"><svg class="icono-lineas" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h18v3H3zM3 10.500h18v3H3zM3 17h18v3H3z"/></svg><svg class="icono-cuadros" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h8v8H3zM13 3h8v8h-8zM3 13h8v8H3zM13 13h8v8h-8z"/></svg></button>
             <details open>
             <summary><h2>Los Soportadores</h2></summary>
-            <div id="guardianes-lista"></div>
+            <div id="guardianes-lista" class="lista"></div>
             </details>
         </section>
 
-        <!-- Nueva sección para los caídos -->
+        <!-- Caídos por fases (la fase 3 son los snapeados) -->
+
+        <section class="caidos-section">
+            <button class="vista" type="button" aria-label="Ver en lista" title="Ver en lista"><svg class="icono-lineas" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h18v3H3zM3 10.500h18v3H3zM3 17h18v3H3z"/></svg><svg class="icono-cuadros" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h8v8H3zM13 3h8v8h-8zM3 13h8v8H3zM13 13h8v8h-8z"/></svg></button>
+            <details>
+            <summary><h2>battleworld (Fase 4)</h2></summary>
+            <div class="lista" data-fase="fase4"></div>
+            </details>
+        </section>
+
         <section class="caidos-section" id="caidos">
             <button class="vista" type="button" aria-label="Ver en lista" title="Ver en lista"><svg class="icono-lineas" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h18v3H3zM3 10.500h18v3H3zM3 17h18v3H3z"/></svg><svg class="icono-cuadros" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h8v8H3zM13 3h8v8h-8zM3 13h8v8H3zM13 13h8v8h-8z"/></svg></button>
             <details>
-            <summary><h2>SNAPEADOS</h2></summary>
-            <div id="caidos-lista"></div>
+            <summary><h2>chasquido de bajas (FASE 3)</h2></summary>
+            <div id="caidos-lista" class="lista"></div>
+            </details>
+        </section>
+
+        <section class="caidos-section">
+            <button class="vista" type="button" aria-label="Ver en lista" title="Ver en lista"><svg class="icono-lineas" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h18v3H3zM3 10.500h18v3H3zM3 17h18v3H3z"/></svg><svg class="icono-cuadros" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h8v8H3zM13 3h8v8h-8zM3 13h8v8H3zM13 13h8v8h-8z"/></svg></button>
+            <details>
+            <summary><h2>reemplazados (Fase 2)</h2></summary>
+            <div class="lista" data-fase="fase2"></div>
+            </details>
+        </section>
+
+        <section class="caidos-section">
+            <button class="vista" type="button" aria-label="Ver en lista" title="Ver en lista"><svg class="icono-lineas" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h18v3H3zM3 10.500h18v3H3zM3 17h18v3H3z"/></svg><svg class="icono-cuadros" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h8v8H3zM13 3h8v8h-8zM3 13h8v8H3zM13 13h8v8h-8z"/></svg></button>
+            <details>
+            <summary><h2>caidos (Fase 1)</h2></summary>
+            <div class="lista" data-fase="fase1.1"></div>
+            </details>
+        </section>
+        
+        <section class="caidos-section">
+            <button class="vista" type="button" aria-label="Ver en lista" title="Ver en lista"><svg class="icono-lineas" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h18v3H3zM3 10.500h18v3H3zM3 17h18v3H3z"/></svg><svg class="icono-cuadros" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h8v8H3zM13 3h8v8h-8zM3 13h8v8H3zM13 13h8v8h-8z"/></svg></button>
+            <details>
+            <summary><h2>antepasados (Fase 0)</h2></summary>
+            <div class="lista" data-fase="fase1"></div>
             </details>
         </section>
 
@@ -225,8 +259,11 @@
             guardianes.textContent = 'No se pudieron cargar los personajes. Recarga la página.';
             return;
         }
-        renderizarPersonajes(datos.personajes, guardianes);
-        renderizarPersonajes(datos.caidos, document.getElementById('caidos-lista'));
+        renderizarPersonajes(datos.vivos, guardianes);
+        renderizarPersonajes(datos.fase3, document.getElementById('caidos-lista'));
+        document.querySelectorAll('[data-fase]').forEach(lista => {
+            renderizarPersonajes(datos[lista.dataset.fase], lista);
+        });
     }
 
     function renderizarPersonajes(personajes, contenedor) {
@@ -244,7 +281,7 @@
             descripcion.textContent = personaje.Descripcion;
 
             section.appendChild(titulo);
-            section.appendChild(descripcion);
+            if (personaje.Descripcion) section.appendChild(descripcion);
             contenedor.appendChild(section);
         });
     }
