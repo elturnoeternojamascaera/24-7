@@ -121,6 +121,29 @@
         /* El chasquido: capa "en vida" sobre cada tarjeta gris */
         #caidos-lista section { position: relative; }
         .vivo { position: absolute; inset: -5px 0 0; padding: 1.25rem; color: var(--texto); background: linear-gradient(165deg, #3a0509, #170304 60%); border-top: 5px solid var(--rojo); }
+        /* Ultrón: la capa humana se borra al paso del escáner */
+        .ultron .lista section { position: relative; }
+        .humano { position: absolute; inset: -5px 0 0; padding: 1.25rem; color: var(--texto); background: linear-gradient(165deg, #3a0509, #170304 60%); border-top: 5px solid var(--rojo); }
+        .escaner { position: absolute; left: 0; right: 0; height: 3px; background: #ff2a34; box-shadow: 0 0 14px 4px rgba(255, 30, 45, .8); opacity: 0; pointer-events: none; }
+        .ultron h3.codigo { font-family: Consolas, monospace; font-size: 1.3rem; color: #ff4a52; overflow: hidden; }
+        /* Fase 1: explosiones */
+        .explosiones .lista section { position: relative; }
+        .fuego, .escombro { position: absolute; left: 50%; top: 50%; pointer-events: none; border-radius: 50%; z-index: 4; }
+        .fuego { width: 9rem; height: 9rem; margin: -4.5rem; background: radial-gradient(closest-side, #fff 10%, #ffd23f 30%, #ff6a00 55%, rgba(229, 9, 20, .7) 72%, transparent); }
+        .escombro { width: 7px; height: 7px; margin: -3.5px; background: #ffb020; }
+        /* Antepasados: homenaje dorado que se apaga a gris (solo CSS) */
+        .antepasados .lista section { position: relative; isolation: isolate; animation: honrar .8s ease-out both, apagar 3s ease-in-out both; animation-delay: calc(var(--i) * 120ms); }
+        .antepasados .lista section::before { content: ""; position: absolute; inset: 0; z-index: -1; background: radial-gradient(ellipse at top, #3a2a0c, #140f08 75%); opacity: 0; animation: oro 3s ease-in-out both; animation-delay: calc(var(--i) * 120ms); }
+        .antepasados .lista section::after { content: ""; position: absolute; inset: -5px 0 auto; height: 5px; background: #ffe9a8; opacity: 0; animation: destello 1.2s ease-out both; animation-delay: calc(var(--i) * 120ms + 300ms); }
+        @keyframes honrar { from { opacity: 0; transform: translateY(14px); } }
+        @keyframes apagar { 0%, 60% { color: #e8d6a8; border-color: #c9a24a; } }
+        @keyframes oro { 0%, 60% { opacity: 1; } }
+        @keyframes destello { 0% { opacity: 1; transform: scaleX(0); } 60% { opacity: 1; transform: scaleX(1); } 100% { opacity: 0; } }
+        /* Fase 4: rayos verdes de Doom */
+        .battleworld .lista section { position: relative; }
+        .rayo, .descarga { position: absolute; pointer-events: none; z-index: 4; opacity: 0; }
+        .rayo { left: 0; width: 100%; bottom: 45%; height: 14rem; overflow: visible; fill: none; stroke-linejoin: bevel; filter: drop-shadow(0 0 6px #2bff55) drop-shadow(0 0 14px #2bff55); }
+        .descarga { inset: -5px 0 0; background: radial-gradient(ellipse, #eaffea, rgba(43, 255, 85, .85) 35%, rgba(43, 255, 85, .25)); box-shadow: 0 0 35px #2bff55; }
         #polvo { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 5; }
         /* Glitch entre las dos épocas del diario */
         #diario-contenido article[data-era="1"] { border-color: #2ee6ff; }
@@ -172,6 +195,8 @@
         <button id="open-dias" type="button" aria-expanded="false">Diario de Los Soportadores</button>
     </div>
 
+    <p class="total-bajas">Bajas totales <strong id="total-bajas">–</strong></p>
+
     <div class="contenido">
         <section>
             <h2>UNIVERSO CINEMATOGRAFICO DE SOPORTE</h2>
@@ -195,8 +220,6 @@
             </details>
         </section>
 
-        
-    <p class="total-bajas">Bajas totales <strong id="total-bajas">–</strong></p>
         <!-- Caídos por fases (la fase 3 son los snapeados) -->
 
         <section class="caidos-section">
@@ -301,6 +324,7 @@
 
             section.appendChild(titulo);
             if (personaje.Descripcion) section.appendChild(descripcion);
+            section.style.setProperty('--i', contenedor.children.length);
             contenedor.appendChild(section);
         });
     }
@@ -399,6 +423,181 @@
             }
         }
         requestAnimationFrame(dibujar);
+    });
+
+    // Ultrón: un escáner recorre cada tarjeta y la persona queda reemplazada
+    const panelUltron = document.querySelector('[data-fase="fase2"]').closest('details');
+    panelUltron.closest('section').classList.add('ultron');
+    let limpiarUltron = () => {};
+
+    panelUltron.addEventListener('toggle', () => {
+        limpiarUltron();
+        if (!panelUltron.open || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+        const restaurar = [];
+        limpiarUltron = () => { restaurar.splice(0).forEach(f => f()); };
+
+        panelUltron.querySelectorAll('.lista > section').forEach((tarjeta, i) => {
+            const nombre = tarjeta.querySelector('h3');
+            const original = nombre.textContent;
+            const capa = document.createElement('div');
+            capa.className = 'humano';
+            capa.setAttribute('aria-hidden', 'true');
+            capa.append(...[...tarjeta.children].map(hijo => hijo.cloneNode(true)));
+            const escaner = document.createElement('div');
+            escaner.className = 'escaner';
+            tarjeta.append(capa, escaner);
+
+            const tiempos = { duration: 900, delay: 800 + i * 180, fill: 'both' };
+            const barrido = capa.animate(
+                [{ clipPath: 'inset(0 0 0 0)' }, { clipPath: 'inset(100% 0 0 0)' }], tiempos);
+            escaner.animate(
+                [{ top: '0%', opacity: 1 }, { top: '100%', opacity: 1 }], { ...tiempos, fill: 'none' });
+
+            // El nombre es código desde el principio y se descifra tras el escáner
+            const nombres = [nombre, capa.querySelector('h3')];
+            const alto = `${nombre.offsetHeight}px`;
+            nombres.forEach(h => { h.style.height = alto; h.classList.add('codigo'); });
+            const espera = Math.round((tiempos.delay + 500) / 60);
+            let paso = 0;
+
+            function cifrar() {
+                const fijas = Math.floor(original.length * Math.max(0, paso - espera) / 20);
+                const texto = original.slice(0, fijas) + [...original.slice(fijas)]
+                    .map(c => c === ' ' ? ' ' : '01<>/#=_'[Math.floor(Math.random() * 8)]).join('');
+                nombres.forEach(h => { h.textContent = texto; });
+            }
+            cifrar();
+            const reloj = setInterval(() => {
+                paso++;
+                cifrar();
+                if (paso >= espera + 20) terminarNombre();
+            }, 60);
+
+            function terminarNombre() {
+                clearInterval(reloj);
+                nombre.textContent = original;
+                nombre.classList.remove('codigo');
+                nombre.style.height = '';
+            }
+            barrido.onfinish = () => { capa.remove(); escaner.remove(); };
+            restaurar.push(() => { terminarNombre(); capa.remove(); escaner.remove(); });
+        });
+    });
+
+    // Fase 1: cada tarjeta estalla y queda en gris
+    const panelExplosion = document.querySelector('[data-fase="fase1"]').closest('details');
+    panelExplosion.closest('section').classList.add('explosiones');
+    let limpiarExplosion = () => {};
+
+    panelExplosion.addEventListener('toggle', () => {
+        limpiarExplosion();
+        if (!panelExplosion.open || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+        const esperas = [];
+        const restos = [];
+        limpiarExplosion = () => {
+            esperas.splice(0).forEach(clearTimeout);
+            restos.splice(0).forEach(el => el.remove());
+        };
+
+        function crear(clase, padre) {
+            const el = document.createElement('div');
+            el.className = clase;
+            el.setAttribute('aria-hidden', 'true');
+            padre.appendChild(el);
+            restos.push(el);
+            return el;
+        }
+
+        panelExplosion.querySelectorAll('.lista > section').forEach(tarjeta => {
+            const contenido = [...tarjeta.children].map(hijo => hijo.cloneNode(true));
+            const capa = crear('humano', tarjeta);
+            capa.append(...contenido);
+
+            // Momentos al azar, para que parezca una batalla
+            esperas.push(setTimeout(() => {
+                capa.remove();
+                tarjeta.animate(
+                    [0, -8, 7, -5, 3, 0].map(x => ({ transform: `translateX(${x}px)` })), 400);
+
+                const fuego = crear('fuego', tarjeta);
+                fuego.animate(
+                    [{ transform: 'scale(.2)', opacity: 1 }, { transform: 'scale(1.5)', opacity: 0 }],
+                    { duration: 600, easing: 'ease-out' }).onfinish = () => fuego.remove();
+
+                for (let n = 0; n < 12; n++) {
+                    const trozo = crear('escombro', tarjeta);
+                    const angulo = Math.random() * Math.PI * 2;
+                    const lejos = 60 + Math.random() * 100;
+                    trozo.animate(
+                        [{ transform: 'translate(0, 0)', opacity: 1 },
+                         { transform: `translate(${Math.cos(angulo) * lejos}px, ${Math.sin(angulo) * lejos + 30}px)`, opacity: 0 }],
+                        { duration: 700, easing: 'ease-out' }).onfinish = () => trozo.remove();
+                }
+            }, 600 + Math.random() * 1800));
+        });
+    });
+
+    document.querySelector('[data-fase="fase0"]').closest('section').classList.add('antepasados');
+
+    // Fase 4: un rayo verde fulmina cada tarjeta y la deja en gris
+    const panelDoom = document.querySelector('[data-fase="fase4"]').closest('details');
+    panelDoom.closest('section').classList.add('battleworld');
+    let limpiarDoom = () => {};
+
+    panelDoom.addEventListener('toggle', () => {
+        limpiarDoom();
+        if (!panelDoom.open || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+        const restos = [];
+        limpiarDoom = () => restos.splice(0).forEach(el => el.remove());
+
+        // Zigzag distinto en cada rayo
+        function crearRayo() {
+            const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+            svg.setAttribute('class', 'rayo');
+            svg.setAttribute('viewBox', '0 0 100 100');
+            svg.setAttribute('preserveAspectRatio', 'none');
+            svg.setAttribute('aria-hidden', 'true');
+            const puntos = Array.from({ length: 9 }, (_, n) =>
+                `${n === 8 ? 50 : 50 + (Math.random() - .5) * 30},${n * 12.5}`).join(' ');
+            [['#2bff55', 7], ['#f2fff2', 2.5]].forEach(([color, grosor]) => {
+                const linea = document.createElementNS(svg.namespaceURI, 'polyline');
+                linea.setAttribute('points', puntos);
+                linea.setAttribute('stroke', color);
+                linea.setAttribute('stroke-width', grosor);
+                linea.setAttribute('vector-effect', 'non-scaling-stroke');
+                svg.appendChild(linea);
+            });
+            return svg;
+        }
+
+        panelDoom.querySelectorAll('.lista > section').forEach((tarjeta, i) => {
+            const contenido = [...tarjeta.children].map(hijo => hijo.cloneNode(true));
+            const capa = document.createElement('div');
+            capa.className = 'humano';
+            capa.setAttribute('aria-hidden', 'true');
+            capa.append(...contenido);
+            const rayo = crearRayo();
+            const descarga = document.createElement('div');
+            descarga.className = 'descarga';
+            tarjeta.append(capa, rayo, descarga);
+            restos.push(capa, rayo, descarga);
+
+            const golpe = 500 + i * 350;
+            rayo.animate(
+                [1, .2, 1, .3, 0].map(opacity => ({ opacity })),
+                { duration: 450, delay: golpe }).onfinish = () => rayo.remove();
+            descarga.animate(
+                [{ opacity: 1 }, { opacity: .3 }, { opacity: .8 }, { opacity: 0 }],
+                { duration: 800, delay: golpe }).onfinish = () => descarga.remove();
+            capa.animate([{ opacity: 1 }, { opacity: 0 }],
+                { duration: 150, delay: golpe + 150, fill: 'both' }).onfinish = () => capa.remove();
+            tarjeta.animate(
+                [0, -7, 6, -4, 2, 0].map(x => ({ transform: `translateX(${x}px)` })),
+                { duration: 400, delay: golpe });
+        });
     });
 
     cargarPersonajes();
