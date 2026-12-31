@@ -627,6 +627,23 @@
             #diario header { flex-wrap: wrap; }
             .contenido h2 { font-size: 1.9rem; }
         }
+        /* Poderes de los soportadores */
+        .fx { position: absolute; inset: 0; overflow: hidden; pointer-events: none; mix-blend-mode: screen; }
+        .fx i, .fx svg { position: absolute; font-style: normal; }
+        .lista section:has(.fx.debajo) > :not(.fx) { position: relative; z-index: 1; text-shadow: 0 1px 4px #000; }
+        /* Galería postcréditos */
+        .pista { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; margin-top: 1.5rem; }
+        .pista figure { flex: 0 0 100%; margin: 0; scroll-snap-align: center; display: grid; place-items: center; height: min(70vh, 32rem); }
+        .pista img, .pista video { max-width: 100%; max-height: min(70vh, 32rem); object-fit: contain; }
+        .mandos { display: flex; justify-content: center; align-items: center; gap: 1.5rem; margin-top: 1rem; }
+        .mandos button { font-size: 1.8rem; line-height: 1; }
+        .mandos button:disabled { opacity: .3; cursor: default; }
+        /* Visor para ampliar las imágenes */
+        .pista img { cursor: zoom-in; }
+        #visor { width: 100%; height: 100%; max-width: 100%; max-height: 100%; padding: 1rem; border: 0; background: rgba(0, 0, 0, .95); cursor: zoom-out; }
+        #visor[open] { display: grid; place-items: center; }
+        #visor img { width: 100%; height: calc(100dvh - 2rem); min-height: 0; object-fit: contain; }
+        #visor button { position: fixed; top: 1rem; right: 1rem; }
     </style>
 </head>
 
@@ -779,9 +796,15 @@
 
         <section>
             <h2>Escena Postcreditos</h2>
-            <p>
-               🚧👩‍🏭 EN CONSTRUCCIÓN 👨‍🏭🚧
-            </p>
+            <p id="galeria-aviso">🚧👩‍🏭 EN CONSTRUCCIÓN 👨‍🏭🚧</p>
+            <div id="galeria" hidden>
+                <div class="pista" tabindex="0" aria-label="Galería de la escena postcréditos"></div>
+                <div class="mandos">
+                    <button type="button" data-paso="-1" aria-label="Anterior">‹</button>
+                    <span class="posicion" aria-live="polite"></span>
+                    <button type="button" data-paso="1" aria-label="Siguiente">›</button>
+                </div>
+            </div>
         </section>
 
         <p>V 1.5</p>
@@ -1184,6 +1207,200 @@
         diario.addEventListener('click', e => { if (e.target === diario) diario.close(); });
         diario.addEventListener('close', () => botonDiario.setAttribute('aria-expanded', 'false'));
     </script>
+<script>
+    // Cada soportador lanza un poder según su nombre, en bucle mientras tenga el ratón encima
+    (() => {
+        const azar = (a, b) => a + Math.random() * (b - a);
+
+        // Crea n piezas dentro de la capa y anima cada una
+        function piezas(capa, n, pieza) {
+            for (let k = 0; k < n; k++) {
+                const el = capa.appendChild(document.createElement('i'));
+                const [estilo, fotogramas, tiempo] = pieza(k);
+                el.style.cssText = estilo;
+                el.animate(fotogramas, { fill: 'both', iterations: Infinity, ...tiempo });
+            }
+        }
+
+        const aro = (color, tam, x = 50, y = 50) =>
+            `left:${x}%;top:${y}%;width:${tam}px;height:${tam}px;margin:${-tam / 2}px;border-radius:50%;border:3px solid ${color};box-shadow:0 0 10px ${color}`;
+        const fondo = (capa, css, ms = 1300) => piezas(capa, 1, () =>
+            [`inset:0;background:${css}`, [{ opacity: .15 }, { opacity: 1 }, { opacity: .15 }], { duration: ms }]);
+
+        const poderes = [
+            [/thor/i, capa => { // Tormenta: varios rayos ramificados que caen por turnos
+                const rayos = [18, 52, 82].map(x => {
+                    const p = [[x, 0], [x - 7, 24], [x + 4, 34], [x - 9, 58], [x + 2, 66], [x - 5, 100]]
+                        .map(([a, b]) => [a + azar(-4, 4), b]);
+                    const d = `M${p.join(' L')} M${p[2]} l${azar(8, 16)},14 l-4,8 l9,16`;
+                    return [['#3aa0ff', 6], ['#f2fbff', 2]].map(([color, grosor]) =>
+                        `<path d="${d}" fill="none" stroke="${color}" stroke-width="${grosor}" vector-effect="non-scaling-stroke"/>`).join('');
+                });
+                capa.innerHTML = rayos.map(r => `<svg viewBox="0 0 100 100" preserveAspectRatio="none" style="inset:0;width:100%;height:100%;filter:drop-shadow(0 0 8px #3aa0ff)">${r}</svg>`).join('');
+                [...capa.children].forEach((rayo, k) => rayo.animate(
+                    [0, 1, .1, 1, 0, 0, 0, 0, 0, 0].map(opacity => ({ opacity })),
+                    { duration: 1500, delay: -k * 500, iterations: Infinity }));
+                fondo(capa, 'radial-gradient(ellipse at 50% 0,rgba(90,170,255,.55),transparent 75%)', 500);
+            }],
+            [/diurno|rios/i, capa => { // Barras y estrellas
+                piezas(capa, 1, () => ['inset:-20% -30%;transform-origin:center;background:repeating-linear-gradient(174deg,rgba(215,20,40,.55) 0 18px,rgba(255,255,255,.22) 18px 36px)',
+                    [{ transform: 'translateX(-20px) skewY(-2deg)' }, { transform: 'translateX(20px) skewY(2deg)' }], { duration: 1100, direction: 'alternate', easing: 'ease-in-out' }]);
+                piezas(capa, 1, () => ['left:0;top:0;width:45%;height:55%;background:linear-gradient(135deg,#14348c 55%,transparent)', [{ opacity: .9 }, { opacity: .9 }], { duration: 1000 }]);
+                piezas(capa, 14, () => {
+                    const el = `left:${azar(0, 95)}%;top:-20px;color:#fff;font-size:${azar(10, 22)}px;text-shadow:0 0 6px #6d9bff`;
+                    return [el, [{ transform: 'translateY(0) rotate(0)', opacity: 1 }, { transform: 'translateY(230px) rotate(220deg)', opacity: .3 }], { duration: azar(1500, 2600), delay: -azar(0, 2600) }];
+                });
+                capa.querySelectorAll('i').forEach((el, k) => { if (k > 1) el.textContent = '★'; });
+            }],
+            [/storm/i, capa => { // Llamas
+                piezas(capa, 250, () => [`left:${azar(-5, 95)}%;bottom:-20px;width:${azar(14, 50)}px;height:${azar(20, 40)}px;border-radius:50% 50% 45% 45%;background:radial-gradient(#ffe27a,#ff5a00 55%,transparent 72%)`,
+                    [{ transform: 'translateY(0) scale(1)', opacity: 1 }, { transform: `translateY(${-azar(50, 110)}px) scale(.2)`, opacity: 0 }], { duration: azar(200, 600), delay: -azar(0, 1100) }]);
+            }],
+            [/shang|chiker/i, capa => { // Los diez anillos orbitando alrededor
+                const rx = capa.clientWidth * .42, ry = capa.clientHeight * .36;
+                const orbita = Array.from({ length: 17 }, (_, n) => {
+                    const a = n / 16 * 2 * Math.PI, cerca = (Math.sin(a) + 1) / 2;
+                    return { transform: `translate(${Math.cos(a) * rx}px, ${Math.sin(a) * ry}px) scale(${.7 + cerca * .5})`, opacity: .45 + cerca * .55 };
+                });
+                piezas(capa, 10, k => [aro('#ffc53d', 30) + ';border-width:5px', orbita, { duration: 3200, delay: -k * 320 }]);
+                fondo(capa, 'radial-gradient(ellipse,rgba(255,170,40,.3),transparent 70%)', 1600);
+            }],
+            [/magneto/i, capa => { // Campo magnético que atrae trozos de metal
+                piezas(capa, 4, k => [aro('#b45cff', 260 - k * 40),
+                    [{ transform: 'scale(1.6, .9)', opacity: 0 }, { opacity: .9 }, { transform: 'scale(.2, .12)', opacity: 0 }], { duration: 1400, delay: -k * 350 }]);
+                piezas(capa, 16, () => {
+                    const x = (Math.random() < .5 ? -1 : 1) * azar(110, 190), y = azar(-110, 110);
+                    return [`left:50%;top:50%;width:${azar(8, 16)}px;height:4px;background:linear-gradient(#fff,#7d8796);border-radius:1px`,
+                        [{ transform: `translate(${x}px, ${y}px) rotate(0)`, opacity: 0 }, { opacity: 1, offset: .3 }, { transform: `translate(0, 0) rotate(${azar(180, 540)}deg)`, opacity: 0 }],
+                        { duration: azar(900, 1500), delay: -azar(0, 1500), easing: 'ease-in' }];
+                });
+            }],
+            [/gorkang/i, capa => { // Las líneas temporales
+                piezas(capa, 7, k => [`left:0;right:0;top:${12 + k * 12}%;height:2px;background:linear-gradient(90deg,transparent,${k % 2 ? '#5dffb0' : '#c58bff'},transparent)`,
+                    [{ transform: `translateX(${k % 2 ? -100 : 100}%)` }, { transform: `translateX(${k % 2 ? 100 : -100}%)` }], { duration: 1500, delay: -k * 230 }]);
+            }],
+            [/fantastico|richards/i, (capa, tarjeta) => { // La propia tarjeta se estira
+                fondo(capa, 'linear-gradient(90deg,transparent,rgba(70,170,255,.4),transparent)', 1600);
+                // Nunca encoge por debajo de su tamaño, para no escaparse del ratón
+                return [tarjeta.animate([
+                    { transform: 'scale(1, 1)', zIndex: 2 }, { transform: 'scale(1.16, 1)', zIndex: 2 },
+                    { transform: 'scale(1, 1)', zIndex: 2 }, { transform: 'scale(1, 1.14)', zIndex: 2 },
+                    { transform: 'scale(1, 1)', zIndex: 2 }], { duration: 1800, iterations: Infinity, easing: 'ease-in-out' })];
+            }],
+            [/sentry/i, capa => { // Luz en una esquina y Vacío en la opuesta, a la vez
+                capa.style.mixBlendMode = 'normal';
+                capa.classList.add('debajo'); // el texto queda por encima
+                [['radial-gradient(circle at 0 0,rgba(255,240,170,.85),rgba(255,190,40,.4) 30%,transparent 58%)', '0 0', 0],
+                 ['radial-gradient(circle at 100% 100%,#000 32%,rgba(12,0,24,.85) 50%,transparent 70%)', '100% 100%', -1100]]
+                    .forEach(([css, origen, delay]) => piezas(capa, 1, () =>
+                        [`inset:0;background:${css};transform-origin:${origen}`,
+                            [{ transform: 'scale(1)' }, { transform: 'scale(1.3)' }],
+                            { duration: 1100, delay, direction: 'alternate', easing: 'ease-in-out' }]));
+            }],
+            [/gambito/i, capa => { // Cartas cargadas de energía
+                piezas(capa, 5, k => [`left:-30px;top:${azar(10, 60)}%;width:22px;height:32px;border-radius:3px;border:2px solid #ff4fd8;background:#3a0b35;box-shadow:0 0 14px #ff4fd8`,
+                    [{ transform: 'translateX(0) rotate(0)' }, { transform: `translate(${capa.clientWidth + 60}px, ${azar(-30, 30)}px) rotate(720deg)` }], { duration: 1100, delay: -k * 220 }]);
+            }],
+            [/banner|hulk/i, (capa, tarjeta) => { // Gamma: crece y tiembla
+                fondo(capa, 'radial-gradient(circle,rgba(80,255,60,.6),transparent 75%)');
+                return [tarjeta.animate([{ transform: 'scale(1)' }, { transform: 'scale(1.07) rotate(-1deg)' }, { transform: 'scale(1.09) rotate(1deg)' }, { transform: 'scale(1.06) rotate(-1deg)' }, { transform: 'scale(1)' }], { duration: 1200, iterations: Infinity })];
+            }],
+            [/marvel|danvers/i, capa => { // Estallido cósmico
+                fondo(capa, 'radial-gradient(circle,#ffcf5c,rgba(255,60,60,.35) 40%,transparent 70%)');
+                piezas(capa, 24, k => [`left:50%;top:50%;width:4px;height:4px;border-radius:50%;background:#fff6c8;box-shadow:0 0 8px #ffcf5c`,
+                    [{ transform: 'translate(0,0)', opacity: 1 }, { transform: `translate(${Math.cos(k / 24 * 6.283) * azar(60, 170)}px, ${Math.sin(k / 24 * 6.283) * azar(40, 100)}px)`, opacity: 0 }], { duration: 1200, delay: -azar(0, 1200) }]);
+            }]
+        ];
+
+        const activos = new Map();
+
+        function activar(tarjeta) {
+            const nombre = tarjeta.querySelector('h3');
+            const poder = nombre && poderes.find(([patron]) => patron.test(nombre.textContent));
+            if (!poder || activos.has(tarjeta) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+            const capa = tarjeta.appendChild(document.createElement('div'));
+            capa.className = 'fx';
+            capa.setAttribute('aria-hidden', 'true');
+            const extras = poder[1](capa, tarjeta, nombre) || [];
+            activos.set(tarjeta, () => { capa.remove(); extras.forEach(a => a.cancel()); });
+        }
+
+        function parar(tarjeta) {
+            activos.get(tarjeta)?.();
+            activos.delete(tarjeta);
+        }
+
+        const lista = document.getElementById('guardianes-lista');
+        ['pointerover', 'pointerout'].forEach(tipo => lista.addEventListener(tipo, e => {
+            const tarjeta = e.target.closest('#guardianes-lista > section');
+            if (!tarjeta || tarjeta.contains(e.relatedTarget)) return; // sigue dentro de la misma
+            (tipo === 'pointerover' ? activar : parar)(tarjeta);
+        }));
+    })();
+</script>
+<script>
+    // Galería: carga imagenes/1, 2, 3... hasta el primer número que falte
+    (async () => {
+        const fotos = ['jpg', 'jpeg', 'png', 'gif', 'webp', 'JPG', 'JPEG', 'PNG'];
+        const videos = ['mp4', 'webm', 'MP4'];
+        const carpeta = 'https://raw.githubusercontent.com/elturnoeternojamascaera/24-7/refs/heads/main/imagenes/';
+        const galeria = document.getElementById('galeria');
+        const pista = galeria.querySelector('.pista');
+        const posicion = galeria.querySelector('.posicion');
+        const [anterior, siguiente] = galeria.querySelectorAll('button');
+
+        // Visor a pantalla completa: se cierra con un clic, el botón o Esc
+        const visor = document.body.appendChild(document.createElement('dialog'));
+        visor.id = 'visor';
+        visor.innerHTML = '<img alt=""><button type="button">Cerrar</button>';
+        visor.addEventListener('click', () => visor.close());
+
+        function ampliar(imagen) {
+            Object.assign(visor.querySelector('img'), { src: imagen.src, alt: imagen.alt });
+            visor.showModal();
+        }
+
+        async function buscar(numero) {
+            const rutas = [...fotos, ...videos].map(ext => `${carpeta}${numero}.${ext}`);
+            const hay = await Promise.all(rutas.map(ruta =>
+                fetch(ruta, { method: 'HEAD', cache: 'no-cache' }).then(r => r.ok, () => false)));
+            return rutas[hay.indexOf(true)];
+        }
+
+        const actual = () => Math.round(pista.scrollLeft / (pista.clientWidth || 1));
+        const ir = n => pista.scrollTo({ left: n * pista.clientWidth, behavior: 'smooth' });
+
+        function actualizar() {
+            const n = actual(), total = pista.children.length;
+            posicion.textContent = `${n + 1} / ${total}`;
+            anterior.disabled = n <= 0;
+            siguiente.disabled = n >= total - 1;
+            // Los vídeos que ya no se ven se pausan
+            pista.querySelectorAll('video').forEach(v => { if (v.parentElement !== pista.children[n]) v.pause(); });
+        }
+
+        anterior.addEventListener('click', () => ir(actual() - 1));
+        siguiente.addEventListener('click', () => ir(actual() + 1));
+        pista.addEventListener('scroll', actualizar, { passive: true });
+
+        for (let numero = 1, ruta; (ruta = await buscar(numero)); numero++) {
+            const esVideo = videos.some(ext => ruta.endsWith('.' + ext));
+            const medio = document.createElement(esVideo ? 'video' : 'img');
+            if (esVideo) Object.assign(medio, { controls: true, playsInline: true, preload: 'metadata' });
+            else Object.assign(medio, { loading: 'lazy', alt: `Escena postcréditos ${numero}` });
+            medio.src = ruta;
+            if (!esVideo) {
+                medio.tabIndex = 0;
+                medio.addEventListener('click', () => ampliar(medio));
+                medio.addEventListener('keydown', e => { if (e.key === 'Enter') ampliar(medio); });
+            }
+            pista.appendChild(document.createElement('figure')).appendChild(medio);
+            galeria.hidden = false;
+            document.getElementById('galeria-aviso').hidden = true;
+            actualizar();
+        }
+    })();
+</script>
 </body>
 
 </html>
